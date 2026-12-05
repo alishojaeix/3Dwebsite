@@ -1,0 +1,19 @@
+<!-- ================= Services ================= -->
+<section id="services">
+  <div class="shell services-shell">
+    <p class="eyebrow rev" style="--rev-y:10px" data-rev="0"><span class="dot"></span>Services</p>
+    <h2 class="services-h2" data-lines data-lines-delay="120"><span>What we do best</span></h2>
+    <ul id="servicesList"></ul>
+  </div>
+</section>
+
+<!-- ================= Stats ================= -->
+<section class="stats-section">
+  <div class="shell stats-shell">
+    <div class="stats-panel rev" style="--rev-y:40px;--rev-d:800ms" data-rev="0" data-rev-scale>
+      <p class="eyebrow light rev" style="--rev-y:10px" data-rev="0"><span class="dot"></span>By the numbers</p>
+      <h2 class="stats-h2" data-lines data-lines-delay="120"><span>Proof in the work, not the words.</span></h2>
+      <ul class="stats-grid" id="statsGrid"></ul>
+    </div>
+  </div>
+</section>

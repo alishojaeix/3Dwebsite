@@ -1,0 +1,60 @@
+<!-- ================= NavMenu ================= -->
+<div class="navmenu" id="navMenu" aria-hidden="true">
+  <div class="shell navmenu-top">
+    <div class="navmenu-brand"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg><span>Lumora</span></div>
+    <button class="navmenu-close" id="navClose"><svg class="ic" aria-hidden="true"><use href="#i-x-mark"/></svg>Close</button>
+  </div>
+  <nav class="shell navmenu-nav" aria-label="Overlay">
+    <ul>
+      <li><button class="navmenu-item" data-nav="home" data-close-menu style="transition-delay:80ms"><span class="navmenu-idx">01</span><span class="navmenu-label">Home</span></button></li>
+      <li><button class="navmenu-item" data-nav="works" data-close-menu style="transition-delay:125ms"><span class="navmenu-idx">02</span><span class="navmenu-label">Work</span></button></li>
+      <li><button class="navmenu-item" data-nav="services" data-close-menu style="transition-delay:170ms"><span class="navmenu-idx">03</span><span class="navmenu-label">Services</span></button></li>
+      <li><button class="navmenu-item" data-nav="about" data-close-menu style="transition-delay:215ms"><span class="navmenu-idx">04</span><span class="navmenu-label">Studio</span></button></li>
+      <li><button class="navmenu-item" data-nav="careers" data-close-menu style="transition-delay:260ms"><span class="navmenu-idx">05</span><span class="navmenu-label">Careers</span></button></li>
+      <li><button class="navmenu-item" data-nav="contact" data-close-menu style="transition-delay:305ms"><span class="navmenu-idx">06</span><span class="navmenu-label">Contact</span></button></li>
+    </ul>
+  </nav>
+  <div class="shell navmenu-bottom">
+    <span>Local time — <span data-clock-time>9:41am</span></span>
+    <button class="navmenu-start" id="navStart">Start a project →</button>
+  </div>
+</div>
+
+<!-- ================= RequestModal ================= -->
+<div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal" id="modalPanel">
+    <button class="modal-close" id="modalClose" aria-label="Close dialog"><svg class="ic" aria-hidden="true"><use href="#i-x-mark"/></svg></button>
+    <div id="modalFormView">
+      <div class="modal-head">
+        <p class="modal-kicker"><span class="dot"></span>Start a project</p>
+        <h2 class="modal-h2" id="modalTitle">Tell us what you're building.</h2>
+      </div>
+      <form class="modal-form" id="reqForm">
+        <label class="field">
+          <span class="field-cap">Name</span>
+          <input class="control" type="text" name="name" required placeholder="Your name" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span class="field-cap">Email</span>
+          <input class="control" type="email" name="email" required placeholder="you@company.com" autocomplete="email" />
+        </label>
+        <label class="field">
+          <span class="field-cap">Project</span>
+          <textarea class="control" name="project" rows="4" required placeholder="A few words about your project, timeline, and budget."></textarea>
+        </label>
+        <div class="modal-foot">
+          <p class="modal-note">We reply within one business day.</p>
+          <button class="pill dark" type="submit" id="reqSubmit">
+            <span class="pill-scale"><span class="pill-inner arrow"><span id="reqSubmitLabel">Send request</span><span class="pill-badge"><svg class="ic pill-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span></span>
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="modal-success" id="modalSuccessView" hidden>
+      <div class="success-badge"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></div>
+      <h2 class="modal-h2">Request received</h2>
+      <p class="success-p">Thanks for reaching out — we'll get back to you within one business day.</p>
+      <button class="pill dark" id="modalSuccessClose"><span class="pill-scale"><span class="pill-inner noarrow">Close</span></span></button>
+    </div>
+  </div>
+</div>

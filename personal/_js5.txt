@@ -1,0 +1,161 @@
+/* ============ stats count-up (scroll-linked) ============ */
+function initCountUp() {
+  const nodes = Array.from(document.querySelectorAll('[data-count]'));
+  if (!nodes.length) return;
+  const targets = nodes.map(n => ({ el: n, target: parseFloat(n.dataset.count), last: -1 }));
+  let ticking = false;
+
+  function progress(el) {
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const startY = vh;              // element top at viewport bottom
+    const endY = vh / 2 - r.height / 2; // element center at viewport center
+    const span = startY - endY;
+    if (span <= 0) return 1;
+    const p = (startY - r.top) / span;
+    return Math.max(0, Math.min(1, p));
+  }
+
+  function update() {
+    ticking = false;
+    targets.forEach(t => {
+      const p = progress(t.el);
+      const v = Math.round(p * t.target);
+      if (v !== t.last) { t.el.textContent = String(v); t.last = v; }
+    });
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(() => requestAnimationFrame(update), 30);
+  }
+
+  addEventListener('scroll', onScroll, { passive: true });
+  resizeGuard.push(update);
+  update();
+}
+
+/* ============ clock ============ */
+function initClock() {
+  const timeNodes = document.querySelectorAll('[data-clock-time]');
+  const dateNodes = document.querySelectorAll('[data-clock-date]');
+
+  function tick() {
+    const now = new Date();
+    const h = now.getHours();
+    const m = now.getMinutes();
+    const hour = h % 12 || 12;
+    const mer = h < 12 ? 'am' : 'pm';
+    const time = hour + ':' + String(m).padStart(2, '0') + mer;
+    const date = now.getDate() + ' ' + MONTHS[now.getMonth()] + ', ' + now.getFullYear();
+    timeNodes.forEach(n => { n.textContent = time; });
+    dateNodes.forEach(n => { n.textContent = date; });
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* ============ overlays ============ */
+let menuOpen = false;
+let modalOpen = false;
+
+function openMenu() {
+  if (menuOpen) return;
+  menuOpen = true;
+  const nm = document.getElementById('navMenu');
+  nm.classList.add('open');
+  nm.setAttribute('aria-hidden', 'false');
+  document.querySelectorAll('#menuBtn, #menuBtnMobile').forEach(b => b.setAttribute('aria-expanded', 'true'));
+  stopScroll();
+}
+function closeMenu() {
+  if (!menuOpen) return;
+  menuOpen = false;
+  const nm = document.getElementById('navMenu');
+  nm.classList.remove('open');
+  nm.setAttribute('aria-hidden', 'true');
+  document.querySelectorAll('#menuBtn, #menuBtnMobile').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  if (!modalOpen) startScroll();
+}
+
+function openModal() {
+  if (modalOpen) return;
+  closeMenu();
+  modalOpen = true;
+  const wrap = document.getElementById('modalWrap');
+  wrap.classList.remove('closing');
+  wrap.classList.add('open');
+  wrap.setAttribute('aria-hidden', 'false');
+  stopScroll();
+  setTimeout(() => {
+    const f = document.querySelector('#reqForm input');
+    if (f) f.focus({ preventScroll: true });
+  }, 120);
+}
+function closeModal() {
+  if (!modalOpen) return;
+  modalOpen = false;
+  const wrap = document.getElementById('modalWrap');
+  wrap.classList.add('closing');
+  wrap.classList.remove('open');
+  wrap.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    wrap.classList.remove('closing');
+    document.getElementById('modalFormView').hidden = false;
+    document.getElementById('modalSuccessView').hidden = true;
+    document.getElementById('reqForm').reset();
+    document.getElementById('reqSubmitLabel').textContent = 'Send request';
+  }, 320);
+  if (!menuOpen) startScroll();
+}
+
+function initModal() {
+  const wrap = document.getElementById('modalWrap');
+  const panel = document.getElementById('modalPanel');
+  const form = document.getElementById('reqForm');
+  const label = document.getElementById('reqSubmitLabel');
+
+  wrap.addEventListener('click', closeModal);
+  panel.addEventListener('click', e => e.stopPropagation());
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalSuccessClose').addEventListener('click', closeModal);
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    label.textContent = 'Sending…';
+    setTimeout(() => {
+      document.getElementById('modalFormView').hidden = true;
+      document.getElementById('modalSuccessView').hidden = false;
+    }, 600);
+  });
+}
+
+/* ============ nav wiring ============ */
+function initNav() {
+  document.addEventListener('click', e => {
+    const navBtn = e.target.closest('[data-nav]');
+    if (navBtn) {
+      const key = navBtn.dataset.nav;
+      if (navBtn.hasAttribute('data-close-menu')) closeMenu();
+      if (key === 'contact') { openModal(); return; }
+      const id = NAV_MAP[key];
+      if (id) { setTimeout(() => scrollTo(id), navBtn.hasAttribute('data-close-menu') ? 120 : 0); }
+      return;
+    }
+    const openBtn = e.target.closest('[data-open-modal]');
+    if (openBtn) { openModal(); }
+  });
+
+  document.getElementById('menuBtn').addEventListener('click', openMenu);
+  const mb = document.getElementById('menuBtnMobile');
+  if (mb) mb.addEventListener('click', openMenu);
+  document.getElementById('navClose').addEventListener('click', closeMenu);
+  document.getElementById('navStart').addEventListener('click', () => { closeMenu(); setTimeout(openModal, 120); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (modalOpen) closeModal();
+    else if (menuOpen) closeMenu();
+  });
+}

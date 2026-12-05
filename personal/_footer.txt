@@ -1,0 +1,56 @@
+<!-- ================= Footer ================= -->
+<footer class="footer">
+  <div class="footer-watermark" aria-hidden="true">LUMORA</div>
+  <div class="shell footer-inner">
+    <div class="footer-cta">
+      <h2 class="footer-h2" data-lines data-lines-delay="0">
+        <span>Have a project</span> <span>in mind? Let's</span> <span>get to work.</span>
+      </h2>
+      <button class="pill light" data-open-modal>
+        <span class="pill-scale"><span class="pill-inner arrow">Start a project<span class="pill-badge"><svg class="ic pill-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span></span>
+      </button>
+    </div>
+
+    <div class="footer-cols">
+      <div>
+        <div class="footer-brandline"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg><span>Lumora</span></div>
+        <p class="footer-tag">An independent studio crafting brands, products, and the systems that connect them.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Company</p>
+        <ul>
+          <li><a class="alink" href="#about"><span class="alink-hov">About</span></a></li>
+          <li><a class="alink" href="#careers"><span class="alink-hov">Careers</span></a></li>
+          <li><a class="alink" href="#partners"><span class="alink-hov">Partners</span></a></li>
+          <li><a class="alink" href="#contact"><span class="alink-hov">Contact</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Services</p>
+        <ul>
+          <li><a class="alink" href="#development"><span class="alink-hov">Development</span></a></li>
+          <li><a class="alink" href="#design"><span class="alink-hov">Design</span></a></li>
+          <li><a class="alink" href="#qa"><span class="alink-hov">Quality Assurance</span></a></li>
+          <li><a class="alink" href="#consulting"><span class="alink-hov">Consulting</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Social</p>
+        <ul>
+          <li><a class="alink" href="#twitter"><span class="alink-hov">X / Twitter</span></a></li>
+          <li><a class="alink" href="#behance"><span class="alink-hov">Behance</span></a></li>
+          <li><a class="alink" href="#dribbble"><span class="alink-hov">Dribbble</span></a></li>
+          <li><a class="alink" href="#linkedin"><span class="alink-hov">LinkedIn</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>© 2025 Lumora Studio. All rights reserved.</span>
+      <div class="footer-legal-links">
+        <a class="legal-link" href="#privacy"><span class="legal-hov">Privacy</span></a>
+        <a class="legal-link" href="#terms"><span class="legal-hov">Terms</span></a>
+      </div>
+    </div>
+  </div>
+</footer>

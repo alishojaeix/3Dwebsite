@@ -1,0 +1,164 @@
+/* ============ LiquidReveal ============ */
+function initLiquid() {
+  const wrap = document.getElementById('liquid');
+  const canvas = document.getElementById('liquidCanvas');
+  if (!wrap || !canvas) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { canvas.style.display = 'none'; return; }
+
+  const BRUSH_RADIUS = 143, DECAY = 0.016;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  let W = 0, H = 0, radius = BRUSH_RADIUS * dpr, diameter = 0;
+  let cover = null, brush = null, bctx = null;
+  let points = [], last = null, idle = 0, running = false;
+  let img = null, imgReady = false;
+
+  const coverCanvas = document.createElement('canvas');
+  const coverCtx = coverCanvas.getContext('2d');
+  const brushCanvas = document.createElement('canvas');
+
+  function sizeToCover(srcW, srcH, dw, dh) {
+    const scale = Math.max(dw / srcW, dh / srcH);
+    const w = srcW * scale, h = srcH * scale;
+    return { w, h, x: (dw - w) / 2, y: (dh - h) / 2 };
+  }
+
+  function drawCover() {
+    if (!imgReady) return;
+    coverCtx.setTransform(1, 0, 0, 1, 0, 0);
+    coverCtx.clearRect(0, 0, W, H);
+    const r = sizeToCover(img.naturalWidth, img.naturalHeight, W, H);
+    coverCtx.drawImage(img, r.x, r.y, r.w, r.h);
+  }
+
+  function measure() {
+    const rect = wrap.getBoundingClientRect();
+    W = Math.max(1, Math.round(rect.width * dpr));
+    H = Math.max(1, Math.round(rect.height * dpr));
+    canvas.width = W; canvas.height = H;
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+    coverCanvas.width = W; coverCanvas.height = H;
+    cover = coverCanvas;
+    coverCtx.clearRect(0, 0, W, H);
+    radius = BRUSH_RADIUS * dpr;
+    diameter = Math.ceil(radius * 2);
+    brushCanvas.width = diameter; brushCanvas.height = diameter;
+    brush = brushCanvas;
+    bctx = brush.getContext('2d');
+    drawCover();
+  }
+
+  function stamp(x, y) {
+    const c = diameter / 2;
+    bctx.setTransform(1, 0, 0, 1, 0, 0);
+    bctx.globalCompositeOperation = 'source-over';
+    bctx.clearRect(0, 0, diameter, diameter);
+    const g = bctx.createRadialGradient(c, c, 0, c, c, c);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.55, 'rgba(255,255,255,0.82)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    bctx.fillStyle = g;
+    bctx.fillRect(0, 0, diameter, diameter);
+    bctx.globalCompositeOperation = 'source-in';
+    bctx.drawImage(cover, x - c, y - c, diameter, diameter, 0, 0, diameter, diameter);
+    bctx.globalCompositeOperation = 'source-over';
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(brush, x - c, y - c);
+  }
+
+  function tick() {
+    const drawing = points.length > 0;
+    if (drawing) idle = 0; else idle++;
+
+    if (idle > 120) {
+      ctx.clearRect(0, 0, W, H);
+      running = false;
+      return;
+    }
+
+    const fade = drawing ? DECAY : Math.min(DECAY + idle * 0.004, 0.5);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,' + fade + ')';
+    ctx.fillRect(0, 0, W, H);
+
+    if (drawing) {
+      for (let i = 0; i < points.length; i++) stamp(points[i].x, points[i].y);
+      points.length = 0;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function kick() {
+    if (running) return;
+    running = true;
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('pointermove', e => {
+    if (!W || !H) return;
+    const rect = wrap.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * dpr;
+    const y = (e.clientY - rect.top) * dpr;
+    if (x < -radius || y < -radius || x > W + radius || y > H + radius) { last = null; return; }
+
+    if (!last) { points.push({ x, y }); last = { x, y }; kick(); return; }
+
+    const dx = x - last.x, dy = y - last.y;
+    const dist = Math.hypot(dx, dy);
+    const step = Math.max(radius * 0.3, 1);
+    const n = Math.min(Math.ceil(dist / step), 60);
+    for (let i = 1; i <= n; i++) {
+      points.push({ x: last.x + (dx * i) / n, y: last.y + (dy * i) / n });
+    }
+    last = { x, y };
+    kick();
+  }, { passive: true });
+
+  const ro = new ResizeObserver(() => { measure(); });
+  ro.observe(wrap);
+  measure();
+
+  img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => { imgReady = true; drawCover(); };
+  img.src = TRAIL_SRC;
+
+  wrap.classList.add('is-portrait');
+}
+
+/* ============ PageLoader ============ */
+function initLoader() {
+  const loader = document.getElementById('loader');
+  const fill = document.getElementById('loaderFill');
+  const count = document.getElementById('loaderCount');
+  if (!loader) { ready = true; return; }
+  stopScroll();
+
+  const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const t0 = performance.now();
+
+  function frame(now) {
+    const t = Math.min(1, (now - t0) / FILL_MS);
+    const p = Math.round(easeInOutCubic(t) * 100);
+    fill.style.width = p + '%';
+    count.textContent = String(p).padStart(3, '0');
+    if (t < 1) { requestAnimationFrame(frame); return; }
+
+    loader.classList.add('exit');
+    setTimeout(() => {
+      ready = true;
+      startScroll();
+      document.getElementById('header').classList.add('in');
+      document.getElementById('heroWatermark').classList.add('in');
+      loader.remove();
+      pending.splice(0).forEach(fn => fn());
+      bootHeroReveals();
+    }, 720);
+  }
+  requestAnimationFrame(frame);
+}

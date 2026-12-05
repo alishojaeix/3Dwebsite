@@ -1,0 +1,73 @@
+/* ============ config ============ */
+const ASSET_BASE = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68';
+const BASE_SRC = ASSET_BASE + '/hero/after.jpg';   // always-visible base layer
+const TRAIL_SRC = ASSET_BASE + '/hero/before.jpg'; // brush-revealed layer
+const FILL_MS = 1300;
+
+const NAV_MAP = { home: 'home', works: 'works', services: 'services', about: 'about', careers: 'careers' };
+
+const HERO_ITEMS = [
+  { caption: 'Conversion design', title: 'Crafted to convert.' },
+  { caption: 'Engineering', title: 'Built to scale.' },
+  { caption: 'Brand systems', title: 'Designed to last.' }
+];
+
+const WORKS = [
+  { name: 'Aster Labs', category: 'Branding', year: '2025', desc: 'A complete identity and go-to-market system for a fast-moving research startup.', tags: ['Branding', 'Strategy', 'Design'] },
+  { name: 'Nova Finance', category: 'Product', year: '2024', desc: 'A finance platform reimagined — clear data, calm interfaces, and effortless flows.', tags: ['Product Design', 'Web App', 'QA'] },
+  { name: 'Helio Studio', category: 'Identity', year: '2023', desc: 'A bold visual identity and art direction system built to scale across every surface.', tags: ['Brand Identity', 'Art Direction'] },
+  { name: 'Pulse Health', category: 'Mobile', year: '2023', desc: 'A wellness app grounded in research, shipped end to end from concept to release.', tags: ['Mobile App', 'UX Research', 'Development'] }
+];
+
+const SERVICES = [
+  { title: 'Software Development', desc: 'Scalable web & mobile products built to last.' },
+  { title: 'Product Design', desc: 'Interfaces that feel effortless and look sharp.' },
+  { title: 'Quality Assurance', desc: 'Rigorous testing for flawless, confident releases.' },
+  { title: 'Consulting', desc: 'Strategy and direction for ambitious teams.' }
+];
+
+const STATS = [
+  { value: 150, suffix: '+', label: 'Projects delivered' },
+  { value: 98, suffix: '%', label: 'Client retention' },
+  { value: 12, suffix: '', label: 'Years of craft' },
+  { value: 40, suffix: '+', label: 'Team members' }
+];
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+/* ============ scroll model ============ */
+let scrollEnabled = true;
+let lenis = null;
+
+function stopScroll() {
+  if (lenis) lenis.stop();
+  scrollEnabled = false;
+  document.documentElement.classList.add('locked');
+}
+function startScroll() {
+  if (lenis) lenis.start();
+  scrollEnabled = true;
+  document.documentElement.classList.remove('locked');
+}
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const was = scrollEnabled;
+  if (was) stopScroll();
+  setTimeout(() => {
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset, behavior: 'smooth' });
+    setTimeout(() => { if (was) startScroll(); }, 100);
+  }, 50);
+}
+
+/* ============ adaptive grid ============ */
+function applyAdaptiveGrid() {
+  const FONT_BASE = 16, baseWidth = 1920, coef = 0.6666;
+  const w = window.innerWidth;
+  const widthReduction = ((baseWidth - w) / baseWidth) * 100;
+  const size = FONT_BASE - (FONT_BASE * (widthReduction * coef)) / 100;
+  if (size > FONT_BASE) document.documentElement.style.fontSize = size + 'px';
+  else document.documentElement.style.removeProperty('font-size');
+}
+applyAdaptiveGrid();
+addEventListener('resize', applyAdaptiveGrid);

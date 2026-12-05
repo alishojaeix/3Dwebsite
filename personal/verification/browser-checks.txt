@@ -1,0 +1,10 @@
+DESKTOP: {"viewport":[1422,748],"image":[true,1086,1448],"source":"/assets/after.webp","hero":[1407,803],"trailImageLoaded":true,"canvas":[1407,803],"dpr":1,"errors":[]}
+MOUSE TRAIL COVERAGE start=5% drawn=30.21% after450ms=30.21% afterIdle=0%
+HIGHLIGHT SCOPE: {"highlighted":11,"highlightColor":"rgb(141, 141, 141)","plainColor":"rgb(17, 17, 17)","unrelatedColor":"rgb(17, 17, 17)","unrelatedOpacity":"1"}
+LOADED IMAGES: [{"src":"/assets/after.webp","ok":true,"width":1086,"height":1448}]
+IMAGE REQUESTS: [{"file":"after.webp","bytes":300},{"file":"before.webp","bytes":300}]
+DESKTOP OVERFLOW: {"width":1422,"documentWidth":1407,"overflow":false}
+DESKTOP ERRORS: []
+BROWSER CONSOLE/NETWORK ERRORS: []
+MOBILE: {"viewport":[390,844],"documentWidth":390,"overflow":false,"hero":[390,852],"canvas":[780,1704],"dpr":2,"image":[true,1086,1448],"unloaded":[],"errors":[]}
+SCREENSHOTS: [{"name":"homepage-about.png","bytes":71754},{"name":"homepage-desktop.png","bytes":71754},{"name":"homepage-mobile.png","bytes":130704}]

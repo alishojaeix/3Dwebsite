@@ -1,0 +1,31 @@
+<!-- ================= About ================= -->
+<section id="about">
+  <div class="shell about-grid">
+    <div class="about-left">
+      <svg class="ic about-globe-big" aria-hidden="true"><use href="#i-globe"/></svg>
+      <p class="eyebrow about-eyebrow rev" style="--rev-y:10px" data-rev="0"><span class="dot"></span>The Studio</p>
+      <div class="about-meta rev" style="--rev-y:12px" data-rev="150">
+        <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>
+        <span>A distributed team building across every time zone.</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <h2 class="about-h2" data-words>
+        We partner with ambitious teams to ship <span class="hl">digital products, brand systems, and the strategy that holds them together.</span>
+      </h2>
+      <div class="about-foot rev" style="--rev-y:12px" data-rev="200">
+        <div>
+          <p class="about-foot-label">Find us online</p>
+          <div class="socials">
+            <a class="social x hov-icon" href="#twitter" aria-label="X / Twitter"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-x-mark"/></svg></span></a>
+            <a class="social be hov-icon" href="#behance" aria-label="Behance"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg></span></a>
+            <a class="social dr hov-icon" href="#dribbble" aria-label="Dribbble"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg></span></a>
+          </div>
+        </div>
+        <button class="pill outline" data-nav="about">
+          <span class="pill-scale"><span class="pill-inner arrow">About Us<span class="pill-badge"><svg class="ic pill-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

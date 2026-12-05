@@ -1,0 +1,29 @@
+/* ============ boot ============ */
+const resizeGuard = [];
+
+window.scrollTo(0, 0);
+
+let lenisRef = null;
+try {
+  lenisRef = new Lenis({ smoothWheel: true });
+  lenis = lenisRef;
+  function raf(t) { lenisRef.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+} catch (err) {
+  console.warn('Lenis unavailable, using native scroll', err);
+}
+
+renderWorks();
+renderServices();
+renderStats();
+
+initClock();
+initNav();
+initModal();
+initHeroCard();
+initCountUp();
+initLiquid();
+
+addEventListener('resize', () => resizeGuard.forEach(fn => fn()));
+
+initLoader();

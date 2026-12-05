@@ -1,0 +1,70 @@
+<!-- ================= Hero ================= -->
+<section id="home">
+  <div class="liquid is-portrait" id="liquid">
+    <img class="liquid-base" id="liquidBase" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/after.jpg" alt="Portrait of the studio founder wearing dark sunglasses and a black hooded jacket" fetchpriority="high" decoding="async" crossorigin="anonymous" />
+    <canvas class="liquid-canvas" id="liquidCanvas" aria-hidden="true"></canvas>
+    <div class="vignette"></div>
+    <div class="liquid-grain"></div>
+  </div>
+  <div class="watermark" id="heroWatermark" aria-hidden="true">LUMORA</div>
+
+  <div class="shell hero-grid">
+    <div class="hero-left">
+      <p class="eyebrow rev" style="--rev-y:10px;--rev-d:700ms" data-rev="200"><span class="dot"></span>Independent Studio</p>
+      <h1 class="hero-h1" data-lines data-lines-delay="250">
+        <span>Bold ideas,</span> <span>shipped with</span> <span>quiet precision</span>
+      </h1>
+      <div class="rating rev" style="--rev-y:14px;--rev-d:700ms" data-rev="650">
+        <span class="stars" aria-hidden="true">
+          <svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg>
+        </span>
+        <span class="txt">200+ brands shipped</span>
+      </div>
+      <div class="cta-row rev" style="--rev-y:14px;--rev-d:700ms" data-rev="750">
+        <button class="pill dark" data-open-modal>
+          <span class="pill-scale"><span class="pill-inner arrow">Let's Talk<span class="pill-badge"><svg class="ic pill-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></span></span>
+        </button>
+        <button class="pill outline" data-nav="works">
+          <span class="pill-scale"><span class="pill-inner noarrow">View Work</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card rev" style="--rev-y:16px;--rev-d:700ms" data-rev="400" data-rev-scale>
+        <div class="hero-card-row" id="heroCardRow" role="button" tabindex="0" aria-label="Studio highlight carousel">
+          <div class="hero-card-tile"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></div>
+          <div class="hero-card-panel">
+            <div class="hc-slot" id="hcSlot"></div>
+            <div class="hc-foot">
+              <div class="hc-dots" id="hcDots"></div>
+              <div class="hc-nav">
+                <button class="hc-btn prev" id="hcPrev" aria-label="Previous highlight"><svg class="ic"><use href="#i-arrow-right"/></svg></button>
+                <button class="hc-btn" id="hcNext" aria-label="Next highlight"><svg class="ic"><use href="#i-arrow-right"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="partners rev" style="--rev-y:14px;--rev-d:700ms" data-rev="550">
+        <p class="partners-label">Trusted by</p>
+        <ul class="partners-grid">
+          <li class="partner hov-fade"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg>Kaido</span></li>
+          <li class="partner hov-fade"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg>Northpeak</span></li>
+          <li class="partner hov-fade"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg>Vellum</span></li>
+          <li class="partner hov-fade"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg>Orbit</span></li>
+          <li class="partner hov-fade"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg>Brightline</span></li>
+          <li class="partner hov-fade"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg>Cobalt</span></li>
+          <li class="partner hov-fade"><span class="hov"><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg>Mesa</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell hero-status rev" style="--rev-y:0px;--rev-d:700ms" data-rev="900">
+    <span>Working since 2014</span>
+    <span class="mid">Remote-first, worldwide</span>
+    <span class="end">Scroll to explore <span aria-hidden="true">↓</span></span>
+  </div>
+</section>

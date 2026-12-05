@@ -1,0 +1,3 @@
+window.__errs = [];
+window.addEventListener('error', e => window.__errs.push('ERR: ' + (e.message || e.type) + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0)));
+window.addEventListener('unhandledrejection', e => window.__errs.push('REJ: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason))));

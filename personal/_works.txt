@@ -1,0 +1,10 @@
+<!-- ================= Portfolio ================= -->
+<section id="works">
+  <div class="shell works-shell">
+    <div class="works-head">
+      <p class="eyebrow eyebrow-box rev" style="--rev-y:10px" data-rev="0"><span class="dot"></span>Portfolio</p>
+      <h2 class="works-h2" data-lines data-lines-delay="120" data-center-lines><span>Selected Work</span></h2>
+    </div>
+    <ul class="works-grid" id="worksGrid"></ul>
+  </div>
+</section>

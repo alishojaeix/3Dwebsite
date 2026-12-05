@@ -1,0 +1,121 @@
+/* ============ hero gated reveals ============ */
+function bootHeroReveals() {
+  document.querySelectorAll('#home [data-lines]').forEach(el => lineIo.observe(el));
+  document.querySelectorAll('[data-words]').forEach(el => wordIo.observe(el));
+  // hero non-line reveals are time-frozen until ready
+  document.querySelectorAll('#home [data-rev]').forEach(el => {
+    const d = parseInt(el.dataset.rev || '0', 10);
+    setTimeout(() => el.classList.add('in'), d);
+  });
+}
+
+/* ============ HeroCard carousel ============ */
+function initHeroCard() {
+  const slot = document.getElementById('hcSlot');
+  const dots = document.getElementById('hcDots');
+  const row = document.getElementById('heroCardRow');
+  const prev = document.getElementById('hcPrev');
+  const next = document.getElementById('hcNext');
+  if (!slot) return;
+
+  let i = 0;
+  HERO_ITEMS.forEach((_, k) => {
+    const d = document.createElement('span');
+    d.className = 'hc-dot' + (k === 0 ? ' on' : '');
+    dots.appendChild(d);
+  });
+
+  function render(step) {
+    const item = HERO_ITEMS[i];
+    const node = document.createElement('div');
+    node.className = 'hc-item';
+    node.innerHTML = '<p class="hc-cap">' + item.caption + '</p><p class="hc-title">' + item.title + '</p>';
+    const old = slot.querySelector('.hc-item');
+    if (old) {
+      old.classList.add(step > 0 ? 'out-up' : 'out-down');
+      setTimeout(() => old.remove(), 400);
+    }
+    node.style.transform = 'translateY(' + (step > 0 ? 14 : -14) + 'px)';
+    node.style.opacity = '0';
+    slot.appendChild(node);
+    requestAnimationFrame(() => {
+      node.style.transform = 'none';
+      node.style.opacity = '1';
+    });
+    Array.from(dots.children).forEach((d, k) => d.classList.toggle('on', k === i));
+  }
+
+  function go(step) {
+    i = (i + step + HERO_ITEMS.length) % HERO_ITEMS.length;
+    render(step);
+  }
+
+  render(1);
+  prev.addEventListener('click', e => { e.stopPropagation(); go(-1); });
+  next.addEventListener('click', e => { e.stopPropagation(); go(1); });
+  row.addEventListener('click', () => go(1));
+  row.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  });
+}
+
+/* ============ render lists ============ */
+function icon(id, cls) {
+  return '<svg class="ic ' + (cls || '') + '" aria-hidden="true"><use href="#' + id + '"/></svg>';
+}
+
+function renderWorks() {
+  const grid = document.getElementById('worksGrid');
+  if (!grid) return;
+  grid.innerHTML = WORKS.map((w, i) => `
+    <li class="rev" style="--rev-y:48px;--rev-d:850ms" data-rev="0" data-stagger="${i * 90}">
+      <a class="pcard" href="#works" aria-label="${w.name} — ${w.category} ${w.year}">
+        <article class="pcard-inner pcard-hov">
+          <div class="pcard-meta">
+            <span>${w.category} — ${w.year}</span>
+            <span class="pcard-badge">${icon('i-arrow-up-right')}</span>
+          </div>
+          <div class="pcard-mark">${icon('i-logo')}</div>
+          <span class="pcard-reg" aria-hidden="true">®</span>
+          <div class="pcard-bottom">
+            <h3>${w.name}</h3>
+            <p>${w.desc}</p>
+            <div class="pcard-tags">${w.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          </div>
+        </article>
+      </a>
+    </li>`).join('');
+
+  grid.querySelectorAll('[data-stagger]').forEach(el => {
+    el.dataset.rev = el.dataset.stagger;
+    io.observe(el);
+  });
+}
+
+function renderServices() {
+  const list = document.getElementById('servicesList');
+  if (!list) return;
+  list.innerHTML = SERVICES.map((s, i) => `
+    <li class="srow rev" style="--rev-y:24px;--rev-d:750ms" data-rev="${i * 80}">
+      <a class="srow-fill" href="#services">
+        <span class="srow-idx">${String(i + 1).padStart(2, '0')}</span>
+        <h3 class="srow-title">${s.title}</h3>
+        <p class="srow-desc">${s.desc}</p>
+        <span class="srow-arrow">${icon('i-arrow-up-right')}</span>
+      </a>
+    </li>`).join('');
+  list.querySelectorAll('[data-rev]').forEach(el => io.observe(el));
+}
+
+function renderStats() {
+  const grid = document.getElementById('statsGrid');
+  if (!grid) return;
+  grid.innerHTML = STATS.map((s, i) => `
+    <li class="rev" style="--rev-y:20px;--rev-d:750ms" data-rev="${i * 90}">
+      <div class="stat-num"><span data-count="${s.value}">0</span>${s.suffix}</div>
+      <div class="stat-label">${s.label}</div>
+    </li>`).join('');
+  grid.querySelectorAll('[data-rev]').forEach(el => io.observe(el));
+}

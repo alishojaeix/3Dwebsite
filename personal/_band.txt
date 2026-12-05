@@ -1,0 +1,9 @@
+<!-- ================= CreateBand ================= -->
+<section class="createband" aria-label="We build better">
+  <ul class="shell">
+    <li class="rev" style="--rev-y:28px;--rev-d:800ms" data-rev="0"><div class="tile light tile-hov">We</div></li>
+    <li class="rev" style="--rev-y:28px;--rev-d:800ms" data-rev="120"><div class="tile accent tile-hov">Build</div></li>
+    <li class="rev" style="--rev-y:28px;--rev-d:800ms" data-rev="240"><div class="tile dark tile-hov"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></div></li>
+    <li class="rev" style="--rev-y:28px;--rev-d:800ms" data-rev="360"><div class="tile ghost tile-hov">Better</div></li>
+  </ul>
+</section>

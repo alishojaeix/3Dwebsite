@@ -1,0 +1,95 @@
+/* ============ split helpers (replace spring-text-engine) ============ */
+function splitLines(el) {
+  const source = Array.from(el.children).filter(c => c.nodeType === 1);
+  const lines = source.map(c => c.innerHTML);
+  el.innerHTML = '';
+  const wrappers = [];
+  lines.forEach((html, i) => {
+    const mask = document.createElement('span');
+    mask.className = 'line-mask';
+    const inner = document.createElement('span');
+    inner.className = 'line-inner';
+    inner.innerHTML = html;
+    inner.style.transitionDelay = (i * 120) + 'ms';
+    mask.appendChild(inner);
+    el.appendChild(mask);
+    wrappers.push(mask);
+  });
+  return wrappers;
+}
+function splitLinesStaggered(el, stagger) {
+  const masks = splitLines(el);
+  masks.forEach((m, i) => {
+    m.querySelector('.line-inner').style.transitionDelay = (i * stagger) + 'ms';
+  });
+  return masks;
+}
+function splitWords(el) {
+  const parts = [];
+  el.childNodes.forEach(node => {
+    if (node.nodeType === 3) {
+      node.textContent.split(/(\s+)/).forEach(tok => {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) parts.push({ space: true });
+        else parts.push({ text: tok });
+      });
+    } else if (node.nodeType === 1) {
+      parts.push({ html: node.innerHTML, cls: node.className });
+    }
+  });
+  el.innerHTML = '';
+  const words = [];
+  parts.forEach(p => {
+    if (p.space) { el.appendChild(document.createTextNode(' ')); return; }
+    const w = document.createElement('span');
+    w.className = 'word' + (p.cls ? ' ' + p.cls : '');
+    w.innerHTML = p.html || p.text;
+    w.style.transitionDelay = (words.length * 35) + 'ms';
+    el.appendChild(w);
+    el.appendChild(document.createTextNode(' '));
+    words.push(w);
+  });
+  return words;
+}
+
+/* ============ reveal observer ============ */
+let ready = false;
+const pending = [];
+
+function whenReady(fn) {
+  if (ready) fn(); else pending.push(fn);
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    io.unobserve(el);
+    const delay = parseInt(el.dataset.rev || '0', 10);
+    setTimeout(() => { el.classList.add('in'); }, delay);
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+document.querySelectorAll('[data-rev]').forEach(el => io.observe(el));
+
+const lineIo = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    lineIo.unobserve(e.target);
+    const el = e.target;
+    const delay = parseInt(el.dataset.linesDelay || '0', 10);
+    const stagger = parseInt(el.dataset.linesStagger || '120', 10);
+    const masks = el.dataset.linesStaggered ? splitLinesStaggered(el, stagger) : splitLines(el);
+    setTimeout(() => masks.forEach(m => m.classList.add('in')), delay);
+  });
+}, { threshold: 0.15 });
+
+const wordIo = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    wordIo.unobserve(e.target);
+    const el = e.target;
+    const words = splitWords(el);
+    setTimeout(() => words.forEach(w => w.classList.add('in')), 60);
+  });
+}, { threshold: 0.15 });
