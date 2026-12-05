@@ -41,11 +41,16 @@ if (!/<html[^>]*lang="fa"[^>]*dir="rtl"/.test(html)) fail('index.html must decla
 else ok('html lang=fa dir=rtl');
 if (!/Vazirmatn/.test(html)) fail('index.html must load Vazirmatn'); else ok('Vazirmatn loaded');
 
-// 4. Order button + form labels must exist in Persian
-['سفارش این طراحی', 'نام و نام خانوادگی', 'ایمیل', 'شماره تماس', 'توضیحات پروژه'].forEach((t) => {
+// 4. Order + contact forms must use ONLY name + email (Persian labels)
+['سفارش این طراحی', 'نام و نام خانوادگی', 'ایمیل'].forEach((t) => {
   if (!html.includes(t)) fail(`missing Persian UI text: ${t}`);
   else ok(`Persian text present: ${t}`);
 });
+// The order form no longer has phone / message fields.
+if (/name="phone"/.test(html)) fail('order form still contains a phone field');
+if (/name="message"/.test(html)) fail('order form still contains a message field');
+if (!/id="contact-form"/.test(html)) fail('contact form (name + email) is missing');
+else ok('order + contact forms are name + email only');
 
 // 5. Every portfolio video + poster + preview must exist on disk
 const data = read('portfolio-data.js');

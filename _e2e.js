@@ -106,13 +106,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
     await page.click('#order-submit');
     await wait(300);
-    const nameError = (await page.textContent('[data-error-for="name"]')).trim();
+    const nameError = (await page.textContent('#order-modal [data-error-for="name"]')).trim();
     record('order validation for empty name', nameError.length > 0, nameError);
 
     await page.fill('#order-name', 'زهرا احمدی');
     await page.fill('#order-email', 'zahra@example.com');
-    await page.fill('#order-phone', '+989120000000');
-    await page.fill('#order-message', 'یک وب‌سایت سینمایی می‌خواهم.');
     await page.click('#order-submit');
     await page.waitForFunction(() => {
       const s = document.getElementById('order-status');

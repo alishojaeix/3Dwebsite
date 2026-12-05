@@ -27,6 +27,12 @@
       .replace(/'/g, '&#39;');
   }
 
+  // Remove a single trailing dot (Persian full stop or period) plus any trailing
+  // whitespace. Applied to every user-visible string before it is escaped.
+  function stripTrailingDots(value) {
+    return String(value == null ? '' : value).replace(/[\s]*[.۔｡。]+[\s]*$/u, '').trim();
+  }
+
   const projects = portfolioData.filter((p) => p && p.featured !== false);
 
   /* ------------------------------------------------------------------------
@@ -36,10 +42,10 @@
 
   function buildCard(project, index) {
     const id = escapeHTML(project.id || `project-${index + 1}`);
-    const title = escapeHTML(project.title || `پروژه ${index + 1}`);
-    const category = project.category ? escapeHTML(project.category) : '';
-    const description = project.description ? escapeHTML(project.description) : '';
-    const year = project.year ? escapeHTML(project.year) : '';
+    const title = escapeHTML(stripTrailingDots(project.title || `پروژه ${index + 1}`));
+    const category = project.category ? escapeHTML(stripTrailingDots(project.category)) : '';
+    const description = project.description ? escapeHTML(stripTrailingDots(project.description)) : '';
+    const year = project.year ? escapeHTML(stripTrailingDots(project.year)) : '';
     const video = escapeHTML(project.video || '');
     const poster = escapeHTML(project.poster || '');
     const ratio = Array.isArray(project.ratio) && project.ratio.length === 2
@@ -299,15 +305,15 @@
   function openPreview(project, index) {
     if (!previewModal) return;
     currentProject = project;
-    const title = project.title || 'نمونه‌کار';
-    const category = project.category || '';
+    const title = stripTrailingDots(project.title || 'نمونه‌کار');
+    const category = stripTrailingDots(project.category || '');
     const url = resolveUrl(project.previewUrl);
     lastPreviewProject = project;
 
     $('#preview-title').textContent = title;
     $('#preview-index').textContent = `نمونه‌کار ${toFa(String(index + 1).padStart(2, '0'))}`;
     $('#preview-category').textContent = category || 'نمونه‌کار';
-    $('#preview-desc').textContent = project.description || 'یک تجربه طراحی‌شده با دقت.';
+    $('#preview-desc').textContent = stripTrailingDots(project.description || 'یک تجربه طراحی‌شده با دقت');
     $('#meta-category').textContent = category || '—';
     $('#meta-year').textContent = project.year || '—';
     $('#meta-id').textContent = project.id || '—';
@@ -386,7 +392,7 @@
   }
 
   function clearErrors() {
-    ['name', 'email', 'phone', 'message'].forEach((f) => setFieldError(f, ''));
+    ['name', 'email'].forEach((f) => setFieldError(f, ''));
     if (orderStatus) {
       orderStatus.textContent = '';
       orderStatus.classList.remove('is-error', 'is-success');
@@ -395,9 +401,8 @@
 
   function clientValidate(data) {
     const errors = {};
-    if (!data.name || data.name.trim().length < 2) errors.name = 'نام و نام خانوادگی را وارد کنید.';
-    if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.email = 'ایمیل معتبر وارد کنید.';
-    if (data.phone && !/^[0-9+\-()\s]{6,}$/.test(data.phone)) errors.phone = 'شماره تماس معتبر وارد کنید.';
+    if (!data.name || data.name.trim().length < 2) errors.name = 'نام و نام خانوادگی را وارد کنید';
+    if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.email = 'ایمیل معتبر وارد کنید';
     return errors;
   }
 
@@ -432,7 +437,7 @@
   }
 
   if (orderForm) {
-    ['name', 'email', 'phone', 'message'].forEach((field) => {
+    ['name', 'email'].forEach((field) => {
       const input = orderForm.elements[field];
       if (input) input.addEventListener('input', () => setFieldError(field, ''));
     });
@@ -446,25 +451,23 @@
       const payload = {
         name: String(formData.get('name') || '').trim(),
         email: String(formData.get('email') || '').trim(),
-        phone: String(formData.get('phone') || '').trim(),
-        message: String(formData.get('message') || '').trim(),
-        website: String(formData.get('website') || ''),
-        projectTitle: orderProject ? orderProject.title || '' : '',
+        projectTitle: orderProject ? stripTrailingDots(orderProject.title || '') : '',
         projectId: orderProject ? orderProject.id || '' : '',
         previewUrl: orderProject ? (orderProject.previewUrl || '') : '',
       };
+      const honey = String(formData.get('website') || '');
 
       const errors = clientValidate(payload);
       if (Object.keys(errors).length) {
         Object.keys(errors).forEach((f) => setFieldError(f, errors[f]));
-        showStatus('لطفاً خطاهای فرم را برطرف کنید.', 'error');
+        showStatus('لطفاً خطاهای فرم را برطرف کنید', 'error');
         return;
       }
 
       // Prevent accidental double submits of identical content.
       const signature = [payload.email.toLowerCase(), payload.projectId].join('|');
       if (signature === lastSubmittedSignature) {
-        showStatus('درخواست شما به‌تازگی ثبت شده است. لطفاً کمی بعد دوباره تلاش کنید.', 'error');
+        showStatus('درخواست شما به‌تازگی ثبت شده است؛ لطفاً کمی بعد دوباره تلاش کنید', 'error');
         return;
       }
 
@@ -473,22 +476,22 @@
         const response = await fetch('/api/order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, website: honey }),
         });
         const result = await response.json().catch(() => ({}));
 
         if (response.ok && result.ok) {
           lastSubmittedSignature = signature;
-          showStatus(result.message || 'درخواست شما با موفقیت ثبت شد. به‌زودی با شما تماس خواهیم گرفت.', 'success');
+          showStatus(result.message || 'درخواست شما با موفقیت ثبت شد؛ به‌زودی با شما تماس خواهیم گرفت', 'success');
           orderForm.reset();
           setTimeout(() => { closeOrder(); }, 2600);
         } else {
           const fieldErrors = result.errors || {};
           Object.keys(fieldErrors).forEach((f) => setFieldError(f, fieldErrors[f]));
-          showStatus(result.message || 'ارسال درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید.', 'error');
+          showStatus(result.message || 'ارسال درخواست با مشکل مواجه شد؛ لطفاً دوباره تلاش کنید', 'error');
         }
       } catch (error) {
-        showStatus('اتصال برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'error');
+        showStatus('اتصال برقرار نشد؛ اتصال اینترنت را بررسی کنید و دوباره تلاش کنید', 'error');
       } finally {
         setLoading(false);
       }
@@ -502,6 +505,103 @@
   }
   const openOrderBtn = $('#open-order');
   if (openOrderBtn) openOrderBtn.addEventListener('click', () => openOrder(currentProject));
+
+  /* ------------------------------------------------------------------------
+     Contact form — name + email only, posts to the same /api/order endpoint
+     with a fixed "contact" project label so the owner's email is clear.
+     ------------------------------------------------------------------------ */
+  (function wireContactForm() {
+    const form = $('#contact-form');
+    if (!form) return;
+    const status = $('#contact-status');
+    const submit = $('#contact-submit');
+    let submitting = false;
+    let lastSignature = '';
+
+    function setFieldError(field, message) {
+      const wrap = form.querySelector(`[data-error-for="${field}"]`);
+      const input = form.elements[field];
+      if (wrap) wrap.textContent = message || '';
+      if (input) {
+        const fieldWrap = input.closest('.field');
+        if (fieldWrap) fieldWrap.classList.toggle('has-error', !!message);
+      }
+    }
+    function showStatus(message, type) {
+      if (!status) return;
+      status.textContent = message || '';
+      status.classList.remove('is-error', 'is-success');
+      if (type) status.classList.add(type === 'success' ? 'is-success' : 'is-error');
+    }
+    function setLoading(loading) {
+      submitting = loading;
+      if (!submit) return;
+      submit.disabled = loading;
+      submit.classList.toggle('is-loading', loading);
+      const label = submit.querySelector('.btn-label');
+      if (label) label.textContent = loading ? 'در حال ارسال…' : 'ارسال درخواست همکاری';
+    }
+
+    ['name', 'email'].forEach((field) => {
+      const input = form.elements[field];
+      if (input) input.addEventListener('input', () => setFieldError(field, ''));
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submitting) return;
+
+      setFieldError('name', '');
+      setFieldError('email', '');
+      showStatus('', null);
+
+      const name = String(form.elements.name.value || '').trim();
+      const email = String(form.elements.email.value || '').trim();
+      const honey = String(form.elements.website ? form.elements.website.value : '');
+
+      let hasError = false;
+      if (name.length < 2) { setFieldError('name', 'نام و نام خانوادگی را وارد کنید'); hasError = true; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setFieldError('email', 'ایمیل معتبر وارد کنید'); hasError = true; }
+      if (hasError) { showStatus('لطفاً خطاهای فرم را برطرف کنید', 'error'); return; }
+
+      const signature = email.toLowerCase();
+      if (signature === lastSignature) {
+        showStatus('درخواست شما به‌تازگی ثبت شده است؛ لطفاً کمی بعد دوباره تلاش کنید', 'error');
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const response = await fetch('/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            projectTitle: 'تماس با ما',
+            projectId: 'contact',
+            website: honey,
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (response.ok && result.ok) {
+          lastSignature = signature;
+          showStatus(result.message || 'درخواست شما با موفقیت ثبت شد؛ به‌زودی با شما تماس خواهیم گرفت', 'success');
+          form.reset();
+        } else {
+          const fieldErrors = result.errors || {};
+          Object.keys(fieldErrors).forEach((f) => setFieldError(f, fieldErrors[f]));
+          showStatus(result.message || 'ارسال درخواست با مشکل مواجه شد؛ لطفاً دوباره تلاش کنید', 'error');
+        }
+      } catch (error) {
+        showStatus('اتصال برقرار نشد؛ اتصال اینترنت را بررسی کنید و دوباره تلاش کنید', 'error');
+      } finally {
+        setLoading(false);
+      }
+    });
+  })();
+
 
   /* ------------------------------------------------------------------------
      Contact CTA, footer socials, copyright
@@ -529,7 +629,7 @@
     const faYear = toFa(year);
     $all('[data-current-year], [data-copyright]').forEach((el) => {
       el.textContent = el.hasAttribute('data-copyright')
-        ? `© ${faYear} ALIMODES · تمام حقوق محفوظ است.`
+        ? `© ${faYear} ALIMODES · تمام حقوق محفوظ است`
         : faYear;
     });
 
@@ -617,6 +717,167 @@
   }
 
   /* ------------------------------------------------------------------------
+     Hero extras — interactive particle field (hero canvas)
+     ------------------------------------------------------------------------ */
+  function initParticles() {
+    const canvas = $('#hero-particles');
+    const hero = $('.hero');
+    if (!canvas || !hero || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const COUNT = window.innerWidth < 640 ? 70 : 110;
+    const RADIUS_MIN = 1;
+    const RADIUS_MAX = 1.8;
+    const REPEL_RADIUS = 120;
+    const REPEL_RADIUS_SQ = REPEL_RADIUS * REPEL_RADIUS;
+    const DAMPING = 0.88;
+    const STIFF = 0.02;
+    const COLOR = 'rgba(236, 233, 224, 0.45)';
+
+    let width = 0, height = 0, particles = [], raf = 0, running = false;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    function makeParticles() {
+      particles = [];
+      for (let i = 0; i < COUNT; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.15 + Math.random() * 0.25;
+        const radius = RADIUS_MIN + Math.random() * (RADIUS_MAX - RADIUS_MIN);
+        particles.push({
+          x, y, ox: x, oy: y,
+          vx: Math.cos(angle) * speed * 0.4,
+          vy: Math.sin(angle) * speed * 0.4,
+          dx: Math.cos(angle) * speed,
+          dy: Math.sin(angle) * speed,
+          r: radius,
+        });
+      }
+    }
+
+    function resize() {
+      const rect = hero.getBoundingClientRect();
+      width = rect.width; height = rect.height;
+      canvas.width = Math.round(width * DPR);
+      canvas.height = Math.round(height * DPR);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      makeParticles();
+    }
+
+    function drawStatic() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = COLOR;
+      particles.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); });
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = COLOR;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.dx += (0 - p.dx) * 0.002;
+        p.dy += (0 - p.dy) * 0.002;
+        if (pointer.active) {
+          const ddx = p.x - pointer.x, ddy = p.y - pointer.y;
+          const distSq = ddx * ddx + ddy * ddy;
+          if (distSq < REPEL_RADIUS_SQ && distSq > 0.0001) {
+            const dist = Math.sqrt(distSq);
+            const force = (REPEL_RADIUS - dist) / REPEL_RADIUS;
+            const push = force * 1.4;
+            p.vx += (ddx / dist) * push;
+            p.vy += (ddy / dist) * push;
+          }
+        }
+        const targetX = p.ox + p.dx, targetY = p.oy + p.dy;
+        p.vx += (targetX - p.x) * STIFF;
+        p.vy += (targetY - p.y) * STIFF;
+        p.vx *= DAMPING; p.vy *= DAMPING;
+        p.x += p.vx; p.y += p.vy;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(step);
+    }
+
+    function start() { if (running || motionPreference.matches) return; running = true; raf = requestAnimationFrame(step); }
+    function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+    resize();
+
+    hero.addEventListener('pointermove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    });
+    hero.addEventListener('pointerleave', () => { pointer.active = false; });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) start(); else stop(); });
+      }, { threshold: 0.02 });
+      io.observe(hero);
+    }
+
+    if (motionPreference.matches) drawStatic();
+    else start();
+
+    if (motionPreference.addEventListener) {
+      motionPreference.addEventListener('change', () => {
+        if (motionPreference.matches) { stop(); drawStatic(); } else start();
+      });
+    }
+
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const wasRunning = running;
+        stop();
+        resize();
+        if (wasRunning) start(); else drawStatic();
+      }, 150);
+    }, { passive: true });
+  }
+
+
+  /* ------------------------------------------------------------------------
+     Hero extras — custom cursor (hero only, precise pointers)
+     ------------------------------------------------------------------------ */
+  function initCustomCursor() {
+    const cursor = $('#custom-cursor');
+    const hero = $('.hero');
+    if (!cursor || !hero) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    let targetX = 0, targetY = 0, curX = 0, curY = 0, raf = 0;
+
+    function loop() {
+      curX += (targetX - curX) * 0.14;
+      curY += (targetY - curY) * 0.14;
+      cursor.style.transform = `translate3d(${curX - 5}px, ${curY - 5}px, 0) translate(-50%, -50%)`;
+      raf = requestAnimationFrame(loop);
+    }
+    function startLoop() { if (!raf) raf = requestAnimationFrame(loop); }
+    function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+    hero.addEventListener('pointerenter', () => { cursor.classList.add('cursor--active'); startLoop(); });
+    hero.addEventListener('pointerleave', () => { cursor.classList.remove('cursor--active', 'cursor--hover'); stopLoop(); });
+    hero.addEventListener('pointermove', (e) => {
+      targetX = e.clientX; targetY = e.clientY;
+      const hover = e.target.closest && e.target.closest('a, button, .project-card-trigger');
+      cursor.classList.toggle('cursor--hover', !!hover);
+    });
+  }
+
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   function boot() {
@@ -625,6 +886,8 @@
     initVideos();
     initReveal();
     initHero();
+    initParticles();
+    initCustomCursor();
   }
 
   if (document.readyState === 'loading') {
