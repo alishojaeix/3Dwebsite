@@ -1,13 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#10100f">
-    <meta name="description" content="ALIMODES. Creative technology, digital experiences and motion.">
+    <meta name="description" content="ALIMODES — طراحی وب‌سایت، تجربه‌های دیجیتال و موشن. نمونه‌کارهای تعاملی با پیش‌نمایش زنده.">
     <meta name="color-scheme" content="dark">
-    <title>ALIMODES — Independent Creative Technologist</title>
+    <title>ALIMODES — طراح وب و تجربه‌های دیجیتال مستقل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="image" href="hero.png" type="image/png" fetchpriority="high">
+    <!-- Vazirmatn: the Persian typeface used across the whole site. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap">
     <style>
       :root {
         color-scheme: dark;
@@ -17,226 +23,350 @@
         --line: rgba(236, 233, 224, .16);
         --gutter: clamp(22px, 6.05vw, 88px);
         --ease: cubic-bezier(.2, .75, .25, 1);
+        --font: "Vazirmatn", "IRANYekan", "Segoe UI", Tahoma, system-ui, sans-serif;
       }
 
       *, *::before, *::after { box-sizing: border-box; }
       html { min-width: 320px; scroll-behavior: smooth; scrollbar-color: #55534d var(--ink); }
-      body { min-width: 320px; margin: 0; overflow-x: hidden; background: var(--ink); color: var(--paper); font-family: Arial, Helvetica, sans-serif; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+      body { min-width: 320px; margin: 0; overflow-x: hidden; background: var(--ink); color: var(--paper); font-family: var(--font); font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.6; }
       body::after { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: .1; content: ""; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.18' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); }
       a { color: inherit; text-decoration: none; }
-      a:focus-visible { outline: 2px solid var(--paper); outline-offset: 5px; }
+      a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
       img, video { display: block; }
       button { color: inherit; font: inherit; }
       .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      .ltr { direction: ltr; unicode-bidi: isolate; }
 
       .topbar { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 29px var(--gutter); }
-      .wordmark { font-size: 14px; font-weight: 700; letter-spacing: .24em; }
-      .topbar__links { display: flex; gap: clamp(22px, 4vw, 58px); color: rgba(236, 233, 224, .78); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+      .wordmark { font-size: 14px; font-weight: 700; letter-spacing: .24em; direction: ltr; }
+      .topbar__links { display: flex; gap: clamp(22px, 4vw, 58px); color: rgba(236, 233, 224, .82); font-size: 13px; font-weight: 500; }
       .topbar__links a { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; }
       .topbar__links a, .footer__link { transition: opacity 200ms ease; }
-      .topbar__links a:hover, .footer__link:hover { opacity: .55; }
+      .topbar__links a:hover, .footer__link:hover { opacity: .6; }
 
+      /* ---- Hero ---- */
       .hero { position: relative; display: grid; min-height: 680px; height: 100svh; max-height: 1160px; overflow: clip; isolation: isolate; grid-template-rows: 1fr auto; background: #171614; }
-      .hero__portrait { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 34%; transform: scale(1.04); animation: portrait-arrive 1.7s var(--ease) both; will-change: transform; }
       .hero__portrait-frame { position: absolute; inset: 0; z-index: -2; overflow: hidden; clip-path: inset(0); pointer-events: none; }
-      .hero__portrait-frame .hero__portrait { z-index: 0; }
-      .hero__portrait-reflection { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 39%, rgba(169, 166, 149, .12), transparent 52%), #171614; }
-      .hero__portrait-frame .hero__portrait { object-fit: contain; }
+      .hero__portrait { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain; object-position: center 34%; transform: scale(1.04); animation: portrait-arrive 1.7s var(--ease) both; will-change: transform; }
+      .hero__portrait-reflection { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 39%, rgba(169, 166, 149, .12), transparent 52%), radial-gradient(ellipse at 50% 100%, #171614 0%, transparent 60%); pointer-events: none; }
       .hero::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 8, 8, .4), rgba(8, 8, 8, .03) 31%, rgba(8, 8, 8, .08) 53%, rgba(8, 8, 8, .82) 100%), linear-gradient(90deg, rgba(8, 8, 8, .19), transparent 74%); content: ""; }
       .hero__copy { align-self: end; padding: 0 var(--gutter) clamp(88px, 11.5vh, 140px); }
-      .eyebrow, .micro-label { margin: 0; color: rgba(236, 233, 224, .72); font-size: 10px; font-weight: 400; letter-spacing: .23em; line-height: 1.7; text-transform: uppercase; }
+      .eyebrow, .micro-label { margin: 0; color: rgba(236, 233, 224, .72); font-size: 12px; font-weight: 500; letter-spacing: .04em; line-height: 1.8; }
       .hero__eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; animation: copy-arrive 1s .18s var(--ease) both; }
       .status-dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: #ced0af; box-shadow: 0 0 12px rgba(206, 208, 175, .35); }
-      .hero h1 { max-width: 10ch; margin: 0; font-size: clamp(72px, 12.5vw, 180px); font-weight: 500; letter-spacing: -.093em; line-height: .76; }
-      .hero__title-line { display: block; overflow: hidden; padding: 0 .08em .16em; margin-left: -.08em; }
+      .hero h1 { max-width: 10ch; margin: 0; font-size: clamp(72px, 12.5vw, 180px); font-weight: 700; letter-spacing: -.05em; line-height: .9; }
+      .hero__title-line { display: block; overflow: hidden; padding: 0 .06em .16em; margin-right: -.06em; }
       .hero__title-line span { display: block; animation: title-arrive 1.18s calc(.26s + var(--line) * 130ms) var(--ease) both; }
       .hero__title-line:last-child { padding-bottom: .14em; }
-      .hero__descriptor { margin: 23px 0 0 3px; color: rgba(236, 233, 224, .83); font-size: clamp(12px, 1.15vw, 15px); letter-spacing: .025em; animation: copy-arrive .9s .65s var(--ease) both; }
+      .hero__title-line .latin { direction: ltr; unicode-bidi: isolate; }
+      .hero__descriptor { margin: 23px 0 0 3px; color: rgba(236, 233, 224, .83); font-size: clamp(14px, 1.3vw, 18px); font-weight: 300; letter-spacing: .01em; animation: copy-arrive .9s .65s var(--ease) both; }
       .hero__bottom { display: flex; align-items: end; justify-content: space-between; padding: 0 var(--gutter) 31px; }
-      .hero__index, .scroll-cue { color: rgba(236, 233, 224, .74); font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }
+      .hero__index, .scroll-cue { color: rgba(236, 233, 224, .74); font-size: 11px; font-weight: 500; }
       .scroll-cue { display: inline-flex; align-items: center; gap: 13px; }
       .scroll-cue__rule { position: relative; width: 38px; height: 1px; overflow: hidden; background: rgba(236, 233, 224, .35); }
       .scroll-cue__rule::after { position: absolute; inset: 0; background: var(--paper); content: ""; animation: rule-travel 2.2s 1.3s var(--ease) infinite; }
       .scroll-cue:active { opacity: .64; }
-      .hero__signature { position: absolute; right: var(--gutter); bottom: clamp(114px, 14vh, 164px); z-index: 1; display: flex; align-items: center; gap: 11px; color: rgba(236, 233, 224, .72); font-size: 9px; letter-spacing: .17em; text-transform: uppercase; animation: copy-arrive .9s .8s var(--ease) both; }
+      .hero__signature { position: absolute; left: var(--gutter); bottom: clamp(114px, 14vh, 164px); z-index: 1; display: flex; align-items: center; gap: 11px; color: rgba(236, 233, 224, .72); font-size: 10px; font-weight: 500; animation: copy-arrive .9s .8s var(--ease) both; }
       .hero__signature::before { width: 31px; height: 1px; background: rgba(236, 233, 224, .5); content: ""; }
       .hero--exiting .hero__portrait-frame { clip-path: inset(var(--curtain-top, 0%) 0 var(--curtain-bottom, 0%) round 0px); }
       .hero--exiting .hero__portrait { transform: scale(var(--hero-scale, 1.04)); animation: none; }
       .hero--exiting .hero__copy, .hero--exiting .hero__bottom, .hero--exiting .hero__signature { opacity: var(--hero-copy-opacity, 1); transform: translate3d(0, var(--hero-copy-shift, 0px), 0); }
 
+      /* ---- Introduction ---- */
       .introduction { position: relative; display: grid; grid-template-columns: minmax(120px, .72fr) 2fr; gap: 50px; align-items: start; padding: clamp(114px, 15vw, 216px) var(--gutter) clamp(132px, 17vw, 248px); border-bottom: 1px solid var(--line); }
-      .section-mark { display: flex; align-items: center; gap: 12px; padding-top: 13px; color: var(--muted); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+      .section-mark { display: flex; align-items: center; gap: 12px; padding-top: 13px; color: var(--muted); font-size: 12px; font-weight: 500; }
       .introduction__copy { max-width: 960px; }
-      .introduction h2 { margin: 0; color: var(--paper); font-size: clamp(32px, 6.08vw, 82px); font-weight: 400; letter-spacing: -.073em; line-height: 1.09; }
+      .introduction h2 { margin: 0; color: var(--paper); font-size: clamp(30px, 5.4vw, 76px); font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
       .introduction h2 span { color: #8f8d85; }
-      .introduction__note { max-width: 36ch; margin: 29px 0 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
-      .transition-mark { position: relative; display: flex; min-height: clamp(150px, 20vw, 260px); flex-direction: column; justify-content: center; overflow: hidden; padding: 30px var(--gutter); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #10100f, #151412 56%, #10100f); }
-      .transition-mark::after { position: absolute; top: 50%; right: calc(var(--gutter) + 3px); width: 8px; height: 8px; border: 1px solid rgba(206, 208, 175, .56); border-radius: 50%; content: ""; transform: translateY(-50%); }
-      .transition-mark__word { margin: 0; color: rgba(236, 233, 224, .76); font-size: clamp(36px, 8.8vw, 124px); font-weight: 500; letter-spacing: .19em; line-height: .88; }
-      .transition-mark__caption { margin: 17px 0 0 4px; color: var(--muted); font-size: 9px; letter-spacing: .21em; text-transform: uppercase; }
-      .transition-mark { position: relative; display: flex; min-height: clamp(150px, 20vw, 260px); flex-direction: column; justify-content: center; overflow: hidden; padding: 30px var(--gutter); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #10100f, #151412 56%, #10100f); }
-      .transition-mark::after { position: absolute; top: 50%; right: calc(var(--gutter) + 3px); width: 8px; height: 8px; border: 1px solid rgba(206, 208, 175, .56); border-radius: 50%; content: ""; transform: translateY(-50%); }
-      .transition-mark__word { margin: 0; color: rgba(236, 233, 224, .76); font-size: clamp(36px, 8.8vw, 124px); font-weight: 500; letter-spacing: .19em; line-height: .88; }
-      .transition-mark__caption { margin: 17px 0 0 4px; color: var(--muted); font-size: 9px; letter-spacing: .21em; text-transform: uppercase; }
+      .introduction__note { max-width: 44ch; margin: 29px 0 0; color: var(--muted); font-size: 15px; line-height: 2; }
 
+      /* ---- Transition band ---- */
+      .transition-mark { position: relative; display: flex; min-height: clamp(150px, 20vw, 260px); flex-direction: column; justify-content: center; overflow: hidden; padding: 30px var(--gutter); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #10100f, #151412 56%, #10100f); }
+      .transition-mark::after { position: absolute; top: 50%; left: calc(var(--gutter) + 3px); width: 8px; height: 8px; border: 1px solid rgba(206, 208, 175, .56); border-radius: 50%; content: ""; transform: translateY(-50%); }
+      .transition-mark__word { margin: 0; color: rgba(236, 233, 224, .76); font-size: clamp(36px, 8.8vw, 124px); font-weight: 700; letter-spacing: .12em; line-height: .9; direction: ltr; unicode-bidi: isolate; text-align: right; }
+      .transition-mark__caption { margin: 17px 4px 0 0; color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+
+      /* ---- Works ---- */
       .works { padding: clamp(105px, 13.5vw, 192px) var(--gutter) clamp(115px, 14vw, 198px); }
-      .works__heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; padding-bottom: clamp(34px, 4vw, 56px); }
-      .works__heading h2 { margin: 13px 0 0; font-size: clamp(47px, 8vw, 108px); font-weight: 400; letter-spacing: -.086em; line-height: .9; }
-      .works__count { margin: 0 0 7px; color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+      .works__heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; padding-bottom: clamp(34px, 4vw, 56px); flex-wrap: wrap; }
+      .works__heading h2 { margin: 13px 0 0; font-size: clamp(42px, 7.2vw, 96px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+      .works__count { margin: 0 0 7px; color: var(--muted); font-size: 13px; font-weight: 500; }
 
-      /* ---- Six-project responsive grid: 3x2 desktop / 2 tablet / 1 mobile ---- */
-      .project-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: clamp(16px, 2.2vw, 34px);
-      }
-      .project {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-      }
-      .project__media {
-        position: relative;
-        width: 100%;
-        aspect-ratio: var(--frame-ratio, 3 / 2);
-        overflow: hidden;
-        background: #1b1a18;
-      }
-      .project__media::after { position: absolute; inset: 0; z-index: 1; border: 1px solid rgba(236, 233, 224, .05); content: ""; pointer-events: none; }
-      .project__media.has-error::before { position: absolute; top: 15px; left: 16px; z-index: 2; color: rgba(236, 233, 224, .8); content: "Preview"; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+      .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 34px); }
+      .project { display: flex; flex-direction: column; min-width: 0; }
+      .project__media { position: relative; width: 100%; aspect-ratio: var(--frame-ratio, 3 / 2); overflow: hidden; background: #1b1a18; transition: transform .7s var(--ease), box-shadow .7s var(--ease); }
+      .project__media::after { position: absolute; inset: 0; z-index: 2; border: 1px solid rgba(236, 233, 224, .05); content: ""; pointer-events: none; transition: border-color .4s var(--ease); }
       .project__video, .project__poster { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 650ms var(--ease), transform 1.2s var(--ease); }
-      .project__video { object-fit: contain; }
-      .project__poster { object-fit: cover; }
-      .project__video { z-index: 1; opacity: 0; background: #1b1a18; }
+      .project__video { z-index: 1; object-fit: cover; background: #1b1a18; opacity: 0; }
       .project__video.is-visible { opacity: 1; }
+      .project__poster { z-index: 1; object-fit: cover; }
       .project__poster.is-poster-concealed { opacity: 0; }
-      .project__video.is-revealing, .project__poster.is-revealing { transition-duration: 1100ms; }
-      .project__playback { position: absolute; right: 14px; bottom: 13px; z-index: 3; display: flex; align-items: center; gap: 8px; color: rgba(236, 233, 224, .87); font-size: 8px; letter-spacing: .13em; text-transform: uppercase; pointer-events: none; }
-      .project__playback i { width: 5px; height: 5px; border-radius: 50%; background: #ced0af; box-shadow: 0 0 9px rgba(206, 208, 175, .4); }
+      .project__scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(8,8,8,0) 55%, rgba(8,8,8,.5) 100%); pointer-events: none; }
 
-      /* Card meta */
-      .project__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 15px 0 17px; border-bottom: 1px solid var(--line); }
-      .project__title { margin: 0; color: rgba(236, 233, 224, .9); font-size: clamp(15px, 1.45vw, 19px); font-weight: 400; letter-spacing: -.03em; line-height: 1.1; }
-      .project__category { flex: 0 0 auto; color: var(--muted); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
-      .project__description { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
-      .project__year { color: rgba(236, 233, 224, .5); font-variant-numeric: tabular-nums; }
+      .project-card-trigger { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; }
+      .project__view { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+      .project__view span { display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px; border: 1px solid rgba(236, 233, 224, .55); border-radius: 999px; background: rgba(16, 16, 15, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--paper); font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(8px) scale(.96); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+      .project__hover-tag { position: absolute; right: 14px; top: 13px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; color: rgba(236, 233, 224, .92); font-size: 11px; font-weight: 500; opacity: .9; pointer-events: none; }
+      .project__hover-tag i { width: 6px; height: 6px; border-radius: 50%; background: #ced0af; box-shadow: 0 0 9px rgba(206, 208, 175, .4); }
+      .project__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 15px 0 12px; border-bottom: 1px solid var(--line); }
+      .project__title { margin: 0; color: rgba(236, 233, 224, .94); font-size: clamp(16px, 1.5vw, 20px); font-weight: 600; letter-spacing: -.01em; line-height: 1.45; }
+      .project__category { flex: 0 0 auto; color: var(--muted); font-size: 11px; font-weight: 500; }
+      .project__description { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.9; }
 
       @media (hover: hover) and (pointer: fine) {
-        .project:not(.is-playing) .project__media:hover .project__poster { transform: scale(1.04); }
-        .project__media { transition: transform .7s var(--ease), box-shadow .7s var(--ease); }
-        .project:hover .project__media { transform: translateY(-4px); box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .9); }
+        .project:hover .project__media, .project:focus-within .project__media { transform: translateY(-4px); box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .9); }
+        .project:hover .project__media::after, .project:focus-within .project__media::after { border-color: rgba(236, 233, 224, .18); }
+        .project:hover .project__view span, .project:focus-within .project__view span { opacity: 1; transform: translateY(0) scale(1); }
+        .project:hover .project__poster { transform: scale(1.045); }
       }
 
+      /* ---- Capabilities ---- */
       .capabilities { display: grid; grid-template-columns: minmax(120px, .72fr) 2fr; gap: 50px; padding: clamp(106px, 13vw, 186px) var(--gutter); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
       .capabilities__main { max-width: 920px; }
-      .capabilities h2 { margin: -10px 0 41px; font-size: clamp(38px, 6.2vw, 84px); font-weight: 400; letter-spacing: -.08em; line-height: .98; }
+      .capabilities h2 { margin: -10px 0 41px; font-size: clamp(34px, 5.2vw, 72px); font-weight: 700; letter-spacing: -.02em; line-height: 1.18; }
       .capabilities__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; border-top: 1px solid var(--line); }
-      .capabilities__item { display: flex; justify-content: space-between; gap: 18px; padding: 17px 0; border-bottom: 1px solid var(--line); color: rgba(236, 233, 224, .78); font-size: 13px; }
+      .capabilities__item { display: flex; justify-content: space-between; gap: 18px; padding: 17px 0; border-bottom: 1px solid var(--line); color: rgba(236, 233, 224, .82); font-size: 14px; font-weight: 500; }
       .capabilities__item span:last-child { color: #77756f; font-variant-numeric: tabular-nums; }
-      .capabilities__note { max-width: 35ch; margin: 26px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+      .capabilities__note { max-width: 42ch; margin: 26px 0 0; color: var(--muted); font-size: 14px; line-height: 2; }
 
-      /* ---- Final section: website design & booking ---- */
-      .contact { position: relative; padding: clamp(108px, 15vw, 220px) var(--gutter) clamp(70px, 9vw, 120px); border-top: 1px solid var(--line); background: radial-gradient(120% 90% at 78% -10%, rgba(206, 208, 175, .06), transparent 60%), #171614; overflow: hidden; }
+      /* ---- Contact ---- */
+      .contact { position: relative; padding: clamp(108px, 15vw, 220px) var(--gutter) clamp(70px, 9vw, 120px); border-top: 1px solid var(--line); background: radial-gradient(120% 90% at 22% -10%, rgba(206, 208, 175, .06), transparent 60%), #171614; overflow: hidden; }
       .contact__inner { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .9fr); gap: clamp(40px, 6vw, 100px); align-items: start; max-width: 1560px; margin: 0 auto; }
       .contact__eyebrow { margin-bottom: 26px; color: rgba(236, 233, 224, .64); }
-      .contact__footnote { margin: clamp(30px, 4vw, 54px) 0 0; max-width: 46ch; color: var(--muted); font-size: clamp(13px, 1.1vw, 15px); line-height: 1.85; }
-      .contact__headline { margin: 0; font-size: clamp(44px, 7.4vw, 108px); font-weight: 400; letter-spacing: -.085em; line-height: .92; }
+      .contact__footnote { margin: clamp(30px, 4vw, 54px) 0 0; max-width: 46ch; color: var(--muted); font-size: clamp(13px, 1.1vw, 15px); line-height: 1.9; }
+      .contact__headline { margin: 0; font-size: clamp(40px, 6.6vw, 96px); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
       .contact__headline .contact__line { display: block; }
       .contact__headline .contact__line--soft { color: #8f8d85; }
-      .contact__subhead { margin: clamp(20px, 2.6vw, 34px) 0 0; color: var(--paper); font-size: clamp(18px, 2.4vw, 30px); font-weight: 400; letter-spacing: -.03em; line-height: 1.15; }
+      .contact__subhead { margin: clamp(20px, 2.6vw, 34px) 0 0; color: var(--paper); font-size: clamp(18px, 2.4vw, 30px); font-weight: 500; letter-spacing: -.01em; line-height: 1.35; }
       .contact__subhead span { color: #8f8d85; }
-      .contact__text { max-width: 44ch; margin: clamp(18px, 2vw, 26px) 0 0; color: var(--muted); font-size: clamp(13px, 1.15vw, 15px); line-height: 1.85; }
+      .contact__text { max-width: 46ch; margin: clamp(18px, 2vw, 26px) 0 0; color: var(--muted); font-size: clamp(14px, 1.15vw, 16px); line-height: 1.95; }
 
-      .contact__cta { position: relative; display: inline-flex; align-items: center; gap: 16px; margin-top: clamp(34px, 4vw, 54px); padding: clamp(18px, 2vw, 24px) clamp(28px, 3vw, 44px); border: 1px solid rgba(236, 233, 224, .55); border-radius: 999px; color: var(--paper); font-size: clamp(12px, 1.15vw, 14px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; transition: background .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease), transform .5s var(--ease); }
-      .contact__cta-arrow { font-size: 1.1em; line-height: 1; transition: transform .5s var(--ease); }
+      .contact__cta { position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(34px, 4vw, 54px); padding: clamp(17px, 2vw, 23px) clamp(28px, 3vw, 44px); border: 1px solid rgba(236, 233, 224, .55); border-radius: 999px; color: var(--paper); font-size: clamp(14px, 1.15vw, 16px); font-weight: 600; transition: background .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease), transform .5s var(--ease); }
+      .contact__cta-arrow { font-size: 1.05em; line-height: 1; transition: transform .5s var(--ease); }
       .contact__cta:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); transform: translateY(-2px); }
-      .contact__cta:hover .contact__cta-arrow { transform: translate(3px, -3px); }
-      .contact__cta:focus-visible { outline: 2px solid var(--paper); outline-offset: 6px; }
+      .contact__cta:hover .contact__cta-arrow { transform: translate(-3px, -3px); }
 
       .contact__services { border-top: 1px solid var(--line); }
-      .contact__services-label { margin: 0; padding: 18px 0 22px; color: var(--muted); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+      .contact__services-label { margin: 0; padding: 18px 0 22px; color: var(--muted); font-size: 12px; font-weight: 500; }
       .contact__services ul { margin: 0; padding: 0; list-style: none; }
-      .contact__service { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); color: rgba(236, 233, 224, .84); font-size: clamp(14px, 1.35vw, 17px); letter-spacing: -.02em; }
-      .contact__service-index { color: #77756f; font-size: 10px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+      .contact__service { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); color: rgba(236, 233, 224, .86); font-size: clamp(15px, 1.35vw, 18px); font-weight: 500; }
+      .contact__service-index { color: #77756f; font-size: 12px; font-variant-numeric: tabular-nums; }
 
       /* ---- Footer ---- */
       .site-footer { padding: clamp(46px, 6vw, 80px) var(--gutter) clamp(34px, 4vw, 54px); border-top: 1px solid var(--line); background: #10100f; }
       .site-footer__inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; max-width: 1560px; margin: 0 auto; flex-wrap: wrap; }
       .site-footer__brand { max-width: 42ch; }
-      .site-footer__wordmark { margin: 0; font-size: clamp(16px, 2vw, 24px); font-weight: 700; letter-spacing: .25em; }
-      .site-footer__descriptor { margin: 12px 0 0; color: var(--muted); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+      .site-footer__wordmark { margin: 0; font-size: clamp(16px, 2vw, 24px); font-weight: 700; letter-spacing: .24em; direction: ltr; text-align: right; }
+      .site-footer__descriptor { margin: 12px 0 0; color: var(--muted); font-size: 13px; font-weight: 500; }
       .site-footer__contact { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
-      .site-footer__email, .site-footer__link {
-        display: inline-flex; min-height: 44px; align-items: center; gap: 8px;
-        color: rgba(236, 233, 224, .82); font-size: clamp(13px, 1.3vw, 16px); letter-spacing: -.01em; transition: opacity .2s ease;
-      }
-      .site-footer__email:hover, .site-footer__link:hover { opacity: .55; }
+      .site-footer__email, .site-footer__link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; color: rgba(236, 233, 224, .84); font-size: clamp(13px, 1.3vw, 16px); transition: opacity .2s ease; }
+      .site-footer__email:hover, .site-footer__link:hover { opacity: .6; }
       .site-footer__socials { display: flex; flex-wrap: wrap; gap: 18px; }
       .site-footer__socials:empty { display: none; }
-      .site-footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; max-width: 1560px; margin: clamp(44px, 5vw, 70px) auto 0; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; flex-wrap: wrap; }
+      .site-footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; max-width: 1560px; margin: clamp(44px, 5vw, 70px) auto 0; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 500; flex-wrap: wrap; }
 
       html.js-ready [data-reveal] { opacity: 0; transform: translate3d(0, 25px, 0); transition: opacity 800ms var(--ease), transform 900ms var(--ease); }
       html.js-ready [data-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
       @keyframes portrait-arrive { from { transform: scale(1.085); } to { transform: scale(1.04); } }
       @keyframes title-arrive { from { transform: translate3d(0, 112%, 0); } to { transform: translate3d(0, 0, 0); } }
       @keyframes copy-arrive { from { opacity: 0; transform: translate3d(0, 11px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-      @keyframes rule-travel { 0% { transform: translateX(-102%); } 52%, 100% { transform: translateX(102%); } }
+      @keyframes rule-travel { 0% { transform: translateX(102%); } 52%, 100% { transform: translateX(-102%); } }
+      @keyframes spin { to { transform: rotate(360deg); } }
 
+      /* ===================================================================
+         PREVIEW MODAL
+         =================================================================== */
+      .modal { position: fixed; inset: 0; z-index: 100; display: none; overflow: hidden; }
+      .modal.is-open { display: block; }
+      .modal__backdrop { position: absolute; inset: 0; background: rgba(6, 6, 6, .78); -webkit-backdrop-filter: blur(8px) saturate(.9); backdrop-filter: blur(8px) saturate(.9); animation: fade-in .4s var(--ease) both; }
+      @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes modal-rise { from { opacity: 0; transform: translateY(26px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+      .modal__panel { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 392px); width: min(1500px, calc(100vw - 40px)); height: min(92vh, 900px); margin: 4vh auto 0; overflow: hidden; border: 1px solid rgba(236, 233, 224, .14); border-radius: 20px; background: #14130f; box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .9); animation: modal-rise .5s var(--ease) both; }
+      @media (min-width: 1200px) { .modal__panel { width: min(1500px, calc(100vw - 88px)); } }
+
+      .modal__stage { position: relative; display: flex; flex-direction: column; min-width: 0; background: #0c0b09; }
+      .modal__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; border-bottom: 1px solid rgba(236, 233, 224, .09); background: #15140f; flex-wrap: wrap; }
+      .modal__url { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: rgba(236, 233, 224, .5); font-size: 11px; direction: ltr; unicode-bidi: isolate; }
+      .modal__url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34ch; }
+      .modal__devices { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid rgba(236, 233, 224, .12); border-radius: 10px; background: rgba(236, 233, 224, .02); }
+      .device-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 32px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: rgba(236, 233, 224, .55); cursor: pointer; transition: background .25s var(--ease), color .25s var(--ease); }
+      .device-btn svg { width: 17px; height: 17px; }
+      .device-btn:hover { color: var(--paper); background: rgba(236, 233, 224, .07); }
+      .device-btn[aria-pressed="true"] { color: #14130f; background: var(--paper); }
+
+      .modal__framescroll { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: auto; }
+      .device-frame { position: relative; width: 100%; height: 100%; max-width: 100%; margin: 0 auto; transition: width .45s var(--ease), height .45s var(--ease), border-radius .45s var(--ease), box-shadow .45s var(--ease); }
+      .device-frame[data-device="tablet"] { width: 768px; max-width: 100%; height: 100%; border-radius: 16px; box-shadow: 0 0 0 1px rgba(236, 233, 224, .12), 0 24px 60px -30px rgba(0,0,0,.9); }
+      .device-frame[data-device="mobile"] { width: 390px; max-width: 100%; height: min(100%, 800px); border-radius: 26px; box-shadow: 0 0 0 8px #050505, 0 0 0 9px rgba(236, 233, 224, .1), 0 30px 70px -30px rgba(0,0,0,.9); }
+      .device-frame iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: inherit; background: #fff; }
+      .modal__framescroll .device-frame { flex: 0 0 auto; }
+
+      .modal__loader { position: absolute; inset: 16px; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; border-radius: 12px; background: rgba(12, 11, 9, .94); color: rgba(236, 233, 224, .8); font-size: 13px; text-align: center; transition: opacity .5s var(--ease); }
+      .modal__loader.is-hidden { opacity: 0; pointer-events: none; }
+      .modal__spinner { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(236, 233, 224, .16); border-top-color: #ced0af; animation: spin .9s linear infinite; }
+      .modal__loader-note { color: var(--muted); font-size: 11px; max-width: 30ch; }
+
+      .modal__fallback { position: absolute; inset: 16px; z-index: 3; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; border-radius: 12px; border: 1px solid rgba(236, 233, 224, .12); background: radial-gradient(circle at 50% 20%, #1c1b17, #0d0c0a); text-align: center; }
+      .modal__fallback.is-shown { display: flex; }
+      .modal__fallback h4 { margin: 0; font-size: 16px; font-weight: 700; }
+      .modal__fallback p { margin: 0; max-width: 40ch; color: var(--muted); font-size: 13px; line-height: 1.9; }
+      .modal__fallback-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 4px; }
+
+      /* ---- Side panel ---- */
+      .modal__side { position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%; overflow-y: auto; border-right: 1px solid rgba(236, 233, 224, .1); background: linear-gradient(180deg, #171611, #131210); }
+      .modal__close { position: absolute; top: 12px; left: 12px; z-index: 5; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(236, 233, 224, .18); border-radius: 50%; background: rgba(16, 16, 15, .6); color: var(--paper); cursor: pointer; transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease); }
+      .modal__close:hover { background: rgba(236, 233, 224, .14); border-color: rgba(236, 233, 224, .4); transform: rotate(90deg); }
+      .modal__close svg { width: 16px; height: 16px; }
+
+      .modal__side-inner { display: flex; flex-direction: column; gap: 0; flex: 1; padding: clamp(26px, 3vw, 38px) clamp(22px, 2.6vw, 34px) clamp(24px, 3vw, 34px); }
+      .modal__index { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; font-weight: 500; }
+      .modal__index i { width: 18px; height: 1px; background: rgba(236, 233, 224, .4); }
+      .modal__title { margin: 16px 0 0; font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+      .modal__category { margin: 10px 0 0; display: inline-flex; align-self: flex-start; padding: 5px 12px; border: 1px solid rgba(236, 233, 224, .18); border-radius: 999px; color: rgba(236, 233, 224, .75); font-size: 11px; font-weight: 500; }
+      .modal__desc { margin: 20px 0 0; color: var(--muted); font-size: 14px; line-height: 2; }
+      .modal__meta { display: flex; flex-direction: column; gap: 0; margin-top: 24px; border-top: 1px solid var(--line); }
+      .modal__meta-row { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+      .modal__meta-row dt { color: var(--muted); margin: 0; }
+      .modal__meta-row dd { margin: 0; color: rgba(236, 233, 224, .9); font-weight: 500; }
+      .modal__meta-row dd.ltr { font-size: 12px; color: rgba(236, 233, 224, .6); max-width: 58%; overflow-wrap: anywhere; text-align: left; }
+
+      .modal__spacer { margin-top: auto; padding-top: 28px; }
+      .order-btn { position: relative; display: inline-flex; width: 100%; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 26px; border: 0; border-radius: 999px; background: var(--paper); color: #111110; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease); box-shadow: 0 18px 40px -22px rgba(236, 233, 224, .65); }
+      .order-btn:hover { transform: translateY(-2px); box-shadow: 0 24px 50px -22px rgba(236, 233, 224, .75); }
+      .order-btn:active { transform: translateY(0); }
+      .order-btn svg { width: 18px; height: 18px; }
+      .modal__order-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; text-align: center; }
+      .modal__open-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; min-height: 44px; color: rgba(236, 233, 224, .7); font-size: 12.5px; font-weight: 500; transition: opacity .2s ease; }
+      .modal__open-tab:hover { opacity: .6; }
+
+      /* ===================================================================
+         ORDER FORM MODAL
+         =================================================================== */
+      .order-modal { position: fixed; inset: 0; z-index: 120; display: none; overflow-y: auto; padding: 4vh 20px; }
+      .order-modal.is-open { display: flex; align-items: flex-start; justify-content: center; }
+      .order-modal__backdrop { position: fixed; inset: 0; background: rgba(6, 6, 6, .82); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); animation: fade-in .35s var(--ease) both; }
+      .order-card { position: relative; z-index: 1; width: min(600px, 100%); margin: auto 0; border: 1px solid rgba(236, 233, 224, .14); border-radius: 22px; background: linear-gradient(180deg, #1a1914, #131210); box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .95); animation: modal-rise .5s var(--ease) both; }
+      .order-card__head { position: relative; padding: clamp(26px, 4vw, 36px) clamp(24px, 4vw, 36px) 0; }
+      .order-card__eyebrow { margin: 0; color: #ced0af; font-size: 12px; font-weight: 500; }
+      .order-card__title { margin: 10px 0 0; font-size: clamp(22px, 3vw, 28px); font-weight: 700; line-height: 1.4; }
+      .order-card__project { margin: 14px 0 0; display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; border: 1px solid rgba(236, 233, 224, .16); border-radius: 12px; background: rgba(236, 233, 224, .03); color: rgba(236, 233, 224, .9); font-size: 13px; font-weight: 500; }
+      .order-card__project b { color: #ced0af; font-weight: 700; }
+      .order-card__close { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 1px solid rgba(236, 233, 224, .16); border-radius: 50%; background: transparent; color: var(--paper); cursor: pointer; transition: background .2s ease, transform .25s var(--ease); }
+      .order-card__close:hover { background: rgba(236, 233, 224, .1); transform: rotate(90deg); }
+      .order-card__close svg { width: 15px; height: 15px; }
+
+      .order-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: clamp(22px, 3.4vw, 30px) clamp(24px, 4vw, 36px) clamp(26px, 4vw, 36px); }
+      .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .field--full { grid-column: 1 / -1; }
+      .field label { color: rgba(236, 233, 224, .82); font-size: 13px; font-weight: 500; }
+      .field label .req { color: #ced0af; }
+      .field label .opt { color: var(--muted); font-weight: 400; font-size: 11.5px; }
+      .field input, .field textarea { width: 100%; padding: 13px 15px; border: 1px solid rgba(236, 233, 224, .16); border-radius: 12px; background: rgba(10, 10, 8, .5); color: var(--paper); font-family: inherit; font-size: 14px; line-height: 1.6; transition: border-color .25s var(--ease), background .25s var(--ease); }
+      .field input::placeholder, .field textarea::placeholder { color: rgba(236, 233, 224, .3); }
+      .field input:focus, .field textarea:focus { outline: none; border-color: rgba(206, 208, 175, .7); background: rgba(10, 10, 8, .7); }
+      .field input.ltr, .field textarea.ltr { direction: ltr; text-align: left; }
+      .field textarea { min-height: 110px; resize: vertical; }
+      .field.has-error input, .field.has-error textarea { border-color: #c8685a; }
+      .field__error { margin: 0; color: #e08b7f; font-size: 12px; min-height: 0; }
+      .field__error:empty { display: none; }
+      .order-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+      .order-form__footer { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+      .order-submit { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 54px; padding: 15px 24px; border: 0; border-radius: 999px; background: var(--paper); color: #111110; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform .3s var(--ease), box-shadow .3s var(--ease), opacity .3s ease; box-shadow: 0 18px 40px -22px rgba(236, 233, 224, .6); }
+      .order-submit:hover:not(:disabled) { transform: translateY(-2px); }
+      .order-submit:disabled { cursor: progress; opacity: .75; }
+      .order-submit .btn-spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(17, 17, 16, .3); border-top-color: #111110; animation: spin .8s linear infinite; display: none; }
+      .order-submit.is-loading .btn-spinner { display: inline-block; }
+      .order-submit.is-loading .btn-label { opacity: .8; }
+      .order-form__status { margin: 0; font-size: 13px; line-height: 1.9; border-radius: 12px; padding: 0; min-height: 0; }
+      .order-form__status:empty { display: none; }
+      .order-form__status.is-error { padding: 12px 15px; color: #f0b3a9; background: rgba(200, 104, 90, .12); border: 1px solid rgba(200, 104, 90, .35); }
+      .order-form__status.is-success { padding: 14px 15px; color: #cfe0b8; background: rgba(140, 170, 100, .12); border: 1px solid rgba(160, 190, 120, .35); }
+      .order-form__note { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.8; text-align: center; }
+
+      body.modal-locked { overflow: hidden; }
+
+      /* ===================================================================
+         RESPONSIVE
+         =================================================================== */
       @media (min-width: 1600px) {
         .project__media { max-height: 62vh; }
       }
-      @media (max-width: 1100px) {
+      @media (max-width: 1180px) {
         .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .modal__panel { grid-template-columns: minmax(0, 1fr) minmax(300px, 350px); }
+      }
+      @media (max-width: 1000px) {
+        .modal__panel { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; width: calc(100vw - 24px); height: min(94vh, 1000px); margin: 3vh auto 0; }
+        .modal__side { border-right: 0; border-top: 1px solid rgba(236, 233, 224, .1); max-height: 46%; overflow-y: auto; }
+        .modal__close { top: 10px; left: 10px; }
       }
       @media (max-width: 760px) {
         .topbar { padding-top: 22px; }
-        .topbar__links { gap: 13px; font-size: 9px; }
+        .topbar__links { gap: 14px; font-size: 12px; }
         .hero { min-height: min(770px, 100svh); height: 100svh; max-height: 990px; }
         .hero__portrait { object-position: 51% 31%; }
-        .hero__signature { top: 80px; right: var(--gutter); bottom: auto; font-size: 8px; }
+        .hero__signature { top: 80px; left: var(--gutter); bottom: auto; font-size: 9px; }
         .hero::before { background: linear-gradient(180deg, rgba(8, 8, 8, .36), rgba(8, 8, 8, .03) 26%, rgba(8, 8, 8, .12) 49%, rgba(8, 8, 8, .84) 100%), linear-gradient(90deg, rgba(8, 8, 8, .14), transparent 90%); }
         .transition-mark { min-height: 156px; }
         .hero__copy { padding-bottom: 96px; }
-        .hero h1 { max-width: 8ch; font-size: clamp(77px, 16vw, 130px); }
+        .hero h1 { max-width: 8ch; font-size: clamp(64px, 15vw, 120px); }
         .hero__bottom { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
         .introduction, .capabilities { grid-template-columns: 1fr; gap: 35px; }
         .section-mark { padding-top: 0; }
-        .works__heading { align-items: end; }
-        .works__count { max-width: 13ch; line-height: 1.7; }
-        .capabilities h2 { max-width: 12ch; }
+        .works__heading { align-items: flex-end; }
+        .works__count { max-width: 18ch; line-height: 1.8; }
+        .capabilities h2 { max-width: 14ch; }
+        .modal { padding: 0; }
+        .modal__panel { width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border-radius: 0; border: 0; grid-template-rows: minmax(0, 42%) minmax(0, 58%); }
+        .modal__stage { min-height: 0; }
+        .modal__framescroll { padding: 8px; }
+        .modal__side { max-height: none; min-height: 0; overflow-y: auto; }
+        .modal__side-inner { padding: 16px 18px 18px; }
+        .modal__spacer { position: sticky; bottom: 0; padding-top: 14px; background: linear-gradient(180deg, transparent, #131210 40%); }
+        .modal__title { margin-top: 10px; font-size: 22px; }
+        .modal__desc { margin-top: 12px; font-size: 13px; line-height: 1.9; }
+        .modal__meta { margin-top: 14px; }
+        .modal__meta-row { padding: 9px 0; }
+        .order-form { grid-template-columns: 1fr; }
+        .order-modal { padding: 0; }
+        .order-card { border-radius: 0; min-height: 100vh; min-height: 100dvh; border: 0; }
       }
       @media (max-width: 620px) {
         .project-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-        .project__playback { right: 11px; bottom: 10px; }
       }
       @media (max-width: 480px) {
         .wordmark { font-size: 12px; letter-spacing: .2em; }
-        .topbar__links { gap: 8px; }
+        .topbar__links { gap: 10px; }
         .hero { min-height: 640px; }
         .hero__portrait { object-position: 53% 29%; }
         .hero__copy { padding-bottom: 82px; }
-        .hero h1 { font-size: clamp(71px, 17vw, 92px); }
-        .hero__signature { top: 76px; gap: 8px; font-size: 7px; letter-spacing: .14em; }
+        .hero h1 { font-size: clamp(60px, 16vw, 88px); }
+        .hero__signature { top: 76px; gap: 8px; font-size: 8px; }
         .hero__signature::before { width: 21px; }
         .transition-mark { min-height: 132px; }
-        .transition-mark__word { font-size: clamp(32px, 10.2vw, 42px); letter-spacing: .14em; }
-        .transition-mark__caption { margin-top: 12px; font-size: 8px; }
-        .hero__index, .scroll-cue { font-size: 8px; }
+        .transition-mark__word { font-size: clamp(32px, 10.2vw, 42px); letter-spacing: .1em; }
+        .transition-mark__caption { margin-top: 12px; font-size: 10px; }
+        .hero__index, .scroll-cue { font-size: 10px; }
         .scroll-cue { gap: 8px; }
         .scroll-cue__rule { width: 24px; }
         .introduction { padding-top: 106px; padding-bottom: 116px; }
-        .introduction h2 { font-size: clamp(34px, 9vw, 45px); }
+        .introduction h2 { font-size: clamp(28px, 8vw, 42px); }
         .works { padding-top: 103px; padding-bottom: 117px; }
         .works__heading { padding-bottom: 27px; }
-        .works__heading h2 { font-size: clamp(45px, 12vw, 58px); }
-        .works__count { font-size: 8px; }
-        .project__meta { padding: 12px 0 14px; }
-        .project__title { font-size: 15px; }
+        .works__heading h2 { font-size: clamp(40px, 11vw, 54px); }
+        .works__count { font-size: 12px; }
+        .project__meta { padding: 12px 0 12px; }
+        .project__title { font-size: 16px; }
         .capabilities__list { grid-template-columns: 1fr; }
         .contact__inner { grid-template-columns: 1fr; gap: 38px; }
         .contact__cta { width: 100%; justify-content: space-between; }
         .site-footer__contact { align-items: flex-start; text-align: left; }
         .site-footer__bottom { align-items: flex-start; flex-direction: column; }
+        .modal__toolbar { gap: 10px; }
+        .modal__url { display: none; }
+        .order-btn { font-size: 15px; padding: 16px 22px; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -247,424 +377,238 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="wordmark" href="#home" aria-label="ALIMODES, back to top">ALIMODES</a>
-      <nav class="topbar__links" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+      <a class="wordmark" href="#home" aria-label="ALIMODES، بازگشت به ابتدای صفحه">ALIMODES</a>
+      <nav class="topbar__links" aria-label="ناوبری اصلی">
+        <a href="#work">نمونه‌کارها</a>
+        <a href="#about">درباره</a>
+        <a href="#contact">تماس</a>
       </nav>
     </header>
 
     <main>
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero__portrait-frame">
+          <img class="hero__portrait" src="hero.png" alt="پرتره ALIMODES با عینک آفتابی تیره و هودی مشکی" width="1086" height="1448" fetchpriority="high" decoding="async">
           <div class="hero__portrait-reflection" aria-hidden="true"></div>
-          <img class="hero__portrait" src="hero.png" alt="Portrait of ALIMODES wearing dark sunglasses and a black hooded jacket" width="1086" height="1448" fetchpriority="high" decoding="async">
         </div>
         <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow"><span class="status-dot" aria-hidden="true"></span>Independent creative technologist</p>
-          <h1 id="hero-title"><span class="hero__title-line"><span style="--line:0">Ali</span></span><span class="hero__title-line"><span style="--line:1">modes.</span></span></h1>
-          <p class="hero__descriptor">Where imagination takes form.</p>
+          <p class="eyebrow hero__eyebrow"><span class="status-dot" aria-hidden="true"></span>طراح و توسعه‌دهنده خلاق مستقل</p>
+          <h1 id="hero-title"><span class="hero__title-line"><span class="latin" style="--line:0">Ali</span></span><span class="hero__title-line"><span class="latin" style="--line:1">modes.</span></span></h1>
+          <p class="hero__descriptor">جایی که خیال شکل می‌گیرد.</p>
         </div>
-        <span class="hero__signature" aria-hidden="true">ALIMODES · Independent practice</span>
+        <span class="hero__signature" aria-hidden="true">ALIMODES · استودیوی مستقل</span>
         <div class="hero__bottom">
-          <span class="hero__index">Independent · Digital · Motion</span>
-          <a class="scroll-cue" href="#about"><span>Scroll to explore</span><span class="scroll-cue__rule" aria-hidden="true"></span><span aria-hidden="true">↓</span></a>
+          <span class="hero__index">مستقل · دیجیتال · موشن</span>
+          <a class="scroll-cue" href="#about"><span>برای دیدن بیشتر اسکرول کنید</span><span class="scroll-cue__rule" aria-hidden="true"></span><span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
       <section class="introduction" id="about" aria-labelledby="about-title">
-        <p class="section-mark" data-reveal>01 / About</p>
+        <p class="section-mark" data-reveal>۰۱ / درباره</p>
         <div class="introduction__copy" data-reveal>
-          <h2 id="about-title">Digital craft, <span>thoughtful technology,</span> and moments made to move you.</h2>
-          <p class="introduction__note">An independent creative practice exploring the space between artificial intelligence, visual storytelling and interactive experiences.</p>
+          <h2 id="about-title">دست‌ساخت دیجیتال، <span>فناوری متفکرانه،</span> و لحظه‌هایی ساخته‌شده برای تأثیرگذاری.</h2>
+          <p class="introduction__note">یک استودیوی خلاق مستقل که در فضای میان هوش مصنوعی، روایت بصری و تجربه‌های تعاملی کاوش می‌کند.</p>
         </div>
       </section>
 
-      <section class="transition-mark" aria-label="Transition into selected work">
+      <section class="transition-mark" aria-label="گذر به نمونه‌کارهای منتخب">
         <p class="transition-mark__word" aria-hidden="true" data-reveal>ALIMODES</p>
-        <p class="transition-mark__caption" data-reveal>From idea to image</p>
+        <p class="transition-mark__caption" data-reveal>از ایده تا تصویر</p>
       </section>
 
       <section class="works" id="work" aria-labelledby="work-title">
         <div class="works__heading" data-reveal>
           <div>
-            <p class="eyebrow">02 / Selected work</p>
-            <h2 id="work-title">Made in motion.</h2>
+            <p class="eyebrow">۰۲ / نمونه‌کارهای منتخب</p>
+            <h2 id="work-title">ساخته‌شده در حرکت.</h2>
           </div>
-          <p class="works__count">Six originals · 2026</p>
+          <p class="works__count">شش اثر اصیل · ۲۰۲۶</p>
         </div>
 
         <div class="project-grid" role="list"></div>
       </section>
 
       <section class="capabilities" aria-labelledby="capabilities-title">
-        <p class="section-mark" data-reveal>03 / Practice</p>
+        <p class="section-mark" data-reveal>۰۳ / تخصص</p>
         <div class="capabilities__main" data-reveal>
-          <p class="eyebrow">Ideas into experience</p>
-          <h2 id="capabilities-title">One practice.<br>Multiple dimensions.</h2>
+          <p class="eyebrow">ایده تا تجربه</p>
+          <h2 id="capabilities-title">یک استودیو.<br>چند بُعد.</h2>
           <ul class="capabilities__list">
-            <li class="capabilities__item"><span>Artificial intelligence</span><span>01</span></li>
-            <li class="capabilities__item"><span>Creative development</span><span>02</span></li>
-            <li class="capabilities__item"><span>Web experiences</span><span>03</span></li>
-            <li class="capabilities__item"><span>Interactive 3D</span><span>04</span></li>
-            <li class="capabilities__item"><span>Motion design</span><span>05</span></li>
-            <li class="capabilities__item"><span>Digital storytelling</span><span>06</span></li>
+            <li class="capabilities__item"><span>هوش مصنوعی</span><span>۰۱</span></li>
+            <li class="capabilities__item"><span>توسعه خلاق</span><span>۰۲</span></li>
+            <li class="capabilities__item"><span>تجربه‌های وب</span><span>۰۳</span></li>
+            <li class="capabilities__item"><span>سه‌بعدی تعاملی</span><span>۰۴</span></li>
+            <li class="capabilities__item"><span>طراحی موشن</span><span>۰۵</span></li>
+            <li class="capabilities__item"><span>روایت دیجیتال</span><span>۰۶</span></li>
           </ul>
-          <p class="capabilities__note">An independent, interdisciplinary practice connecting imagination, design and technology.</p>
+          <p class="capabilities__note">یک استودیوی مستقل و میان‌رشته‌ای که خیال، طراحی و فناوری را به هم پیوند می‌دهد.</p>
+        </div>
+      </section>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact__inner">
+          <div data-reveal>
+            <p class="eyebrow contact__eyebrow">۰۴ / طراحی وب‌سایت و رزرو</p>
+            <h2 class="contact__headline" id="contact-title">
+              <span class="contact__line">پروژه‌ای</span>
+              <span class="contact__line contact__line--soft">در ذهن دارید؟</span>
+            </h2>
+            <p class="contact__subhead">بیایید چیزی <span>استثنایی</span> بسازیم.</p>
+            <p class="contact__text">به دنبال وب‌سایتی متمایز یا یک تجربه دیجیتال فراگیر هستید؟ بیایید درباره پروژه بعدی شما گفت‌وگو کنیم.</p>
+            <a class="contact__cta" data-email-link href="#contact" role="button">شروع همکاری <span class="contact__cta-arrow" aria-hidden="true">↖</span></a>
+            <p class="contact__footnote">برای پروژه‌های جدید طراحی وب‌سایت و توسعه خلاق پذیرای همکاری هستم.</p>
+          </div>
+          <div class="contact__services" data-reveal>
+            <p class="contact__services-label">چه چیزی می‌توانیم بسازیم</p>
+            <ul>
+              <li class="contact__service"><span>طراحی وب‌سایت</span><span class="contact__service-index">۰۱</span></li>
+              <li class="contact__service"><span>توسعه خلاق</span><span class="contact__service-index">۰۲</span></li>
+              <li class="contact__service"><span>وب‌سایت‌های سه‌بعدی تعاملی</span><span class="contact__service-index">۰۳</span></li>
+              <li class="contact__service"><span>تجربه‌های دیجیتال</span><span class="contact__service-index">۰۴</span></li>
+            </ul>
+          </div>
         </div>
       </section>
     </main>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact__inner">
-        <div data-reveal>
-          <p class="eyebrow contact__eyebrow">04 / Website design &amp; booking</p>
-          <h2 class="contact__headline" id="contact-title">
-            <span class="contact__line">Have a project</span>
-            <span class="contact__line contact__line--soft">in mind?</span>
-          </h2>
-          <p class="contact__subhead">Let’s build something <span>exceptional.</span></p>
-          <p class="contact__text">Looking for a distinctive website or an immersive digital experience? Let’s discuss your next project.</p>
-          <a class="contact__cta" data-email-link href="#contact" role="button">Let’s work together <span class="contact__cta-arrow" aria-hidden="true">↗</span></a>
-          <p class="contact__footnote">Open to new website design and creative development projects.</p>
+    <footer class="site-footer" aria-label="پاورقی سایت">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <p class="site-footer__wordmark">ALIMODES</p>
+          <p class="site-footer__descriptor">فناوری خلاق · استودیوی مستقل</p>
         </div>
-        <div class="contact__services" data-reveal>
-          <p class="contact__services-label">What we can build</p>
-          <ul>
-            <li class="contact__service"><span>Website Design</span><span class="contact__service-index">01</span></li>
-            <li class="contact__service"><span>Creative Development</span><span class="contact__service-index">02</span></li>
-            <li class="contact__service"><span>Interactive 3D Websites</span><span class="contact__service-index">03</span></li>
-            <li class="contact__service"><span>Digital Experiences</span><span class="contact__service-index">04</span></li>
-          </ul>
+        <div class="site-footer__contact">
+          <a class="site-footer__email" data-email-link data-email-text="true" href="#contact">تماس با ما <span aria-hidden="true">↖</span></a>
+          <div class="site-footer__socials" data-socials></div>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer" aria-label="Site footer">
-    <div class="site-footer__inner">
-      <div class="site-footer__brand">
-        <p class="site-footer__wordmark">ALIMODES</p>
-        <p class="site-footer__descriptor">Creative technology · Independent practice</p>
+      <div class="site-footer__bottom">
+        <span data-copyright></span>
+        <span>مستقل · دیجیتال · موشن</span>
       </div>
-      <div class="site-footer__contact">
-        <a class="site-footer__email" data-email-link data-email-text="true" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-        <div class="site-footer__socials" data-socials></div>
+    </footer>
+
+    <!-- =================================================================
+         LIVE PREVIEW MODAL
+         ================================================================= -->
+    <div class="modal" id="preview-modal" aria-hidden="true">
+      <div class="modal__backdrop" data-modal-close></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="preview-title" aria-describedby="preview-desc">
+        <div class="modal__stage">
+          <div class="modal__toolbar">
+            <div class="modal__url" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+              <span id="preview-url-label">—</span>
+            </div>
+            <div class="modal__devices" role="group" aria-label="اندازه پیش‌نمایش">
+              <button class="device-btn" type="button" data-device-btn="desktop" aria-pressed="true" aria-label="نمایش دسکتاپ" title="دسکتاپ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </button>
+              <button class="device-btn" type="button" data-device-btn="tablet" aria-pressed="false" aria-label="نمایش تبلت" title="تبلت">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg>
+              </button>
+              <button class="device-btn" type="button" data-device-btn="mobile" aria-pressed="false" aria-label="نمایش موبایل" title="موبایل">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2.4"/><path d="M11 18h2"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="modal__framescroll">
+            <div class="device-frame" id="preview-frame" data-device="desktop">
+              <iframe id="preview-iframe" title="پیش‌نمایش زنده وب‌سایت پروژه" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"></iframe>
+            </div>
+            <div class="modal__loader" id="preview-loader" role="status" aria-live="polite">
+              <span class="modal__spinner" aria-hidden="true"></span>
+              <span>در حال بارگذاری پیش‌نمایش…</span>
+              <span class="modal__loader-note">پیش‌نمایش زنده وب‌سایت ممکن است چند لحظه زمان ببرد.</span>
+            </div>
+            <div class="modal__fallback" id="preview-fallback" role="status">
+              <h4>پیش‌نمایش زنده در دسترس نیست</h4>
+              <p>این پروژه در حال حاضر پیش‌نمایش تعبیه‌شده ندارد. می‌توانید نسخه اصلی را در تب جدید باز کنید یا درخواست سفارش ثبت کنید.</p>
+              <div class="modal__fallback-actions">
+                <a class="contact__cta" id="fallback-open" href="#" target="_blank" rel="noopener" style="margin-top:0;padding:14px 24px;">باز کردن در تب جدید <span aria-hidden="true">↖</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="modal__side">
+          <button class="modal__close" type="button" data-modal-close aria-label="بستن پیش‌نمایش" title="بستن (Esc)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <div class="modal__side-inner">
+            <p class="modal__index"><i aria-hidden="true"></i><span id="preview-index">نمونه‌کار</span></p>
+            <h3 class="modal__title" id="preview-title">—</h3>
+            <p class="modal__category" id="preview-category">—</p>
+            <p class="modal__desc" id="preview-desc">—</p>
+            <dl class="modal__meta">
+              <div class="modal__meta-row"><dt>دسته‌بندی</dt><dd id="meta-category">—</dd></div>
+              <div class="modal__meta-row"><dt>سال</dt><dd id="meta-year">—</dd></div>
+              <div class="modal__meta-row"><dt>شناسه پروژه</dt><dd class="ltr" id="meta-id">—</dd></div>
+            </dl>
+            <div class="modal__spacer">
+              <button class="order-btn" type="button" id="open-order">
+                <span>سفارش این طراحی</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5l7 7-7 7M21 12H3"/></svg>
+              </button>
+              <p class="modal__order-note">درخواست شما مستقیماً برای استودیو ارسال می‌شود.</p>
+              <a class="modal__open-tab" id="preview-open-tab" href="#" target="_blank" rel="noopener">
+                <span aria-hidden="true">↖</span> مشاهده نسخه کامل در تب جدید
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
-    <div class="site-footer__bottom">
-      <span data-copyright></span>
-      <span>Independent · Digital · Motion</span>
+
+    <!-- =================================================================
+         ORDER FORM MODAL
+         ================================================================= -->
+    <div class="order-modal" id="order-modal" aria-hidden="true">
+      <div class="order-modal__backdrop" data-order-close></div>
+      <div class="order-card" role="dialog" aria-modal="true" aria-labelledby="order-title">
+        <div class="order-card__head">
+          <button class="order-card__close" type="button" data-order-close aria-label="بستن فرم سفارش">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <p class="order-card__eyebrow">درخواست سفارش</p>
+          <h3 class="order-card__title" id="order-title">سفارش طراحی وب‌سایت</h3>
+          <p class="order-card__project">طراحی انتخاب‌شده: <b id="order-project-name">—</b></p>
+        </div>
+        <form class="order-form" id="order-form" novalidate>
+          <div class="field">
+            <label for="order-name">نام و نام خانوادگی <span class="req" aria-hidden="true">*</span></label>
+            <input id="order-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="مثلاً زهرا احمدی">
+            <p class="field__error" data-error-for="name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="order-email">ایمیل <span class="req" aria-hidden="true">*</span></label>
+            <input id="order-email" name="email" type="email" class="ltr" autocomplete="email" required maxlength="254" placeholder="name@example.com">
+            <p class="field__error" data-error-for="email" role="alert"></p>
+          </div>
+          <div class="field field--full">
+            <label for="order-phone">شماره تماس <span class="opt">(اختیاری)</span></label>
+            <input id="order-phone" name="phone" type="tel" class="ltr" autocomplete="tel" maxlength="40" placeholder="+98 912 000 0000">
+            <p class="field__error" data-error-for="phone" role="alert"></p>
+          </div>
+          <div class="field field--full">
+            <label for="order-message">توضیحات پروژه <span class="opt">(اختیاری)</span></label>
+            <textarea id="order-message" name="message" maxlength="2000" placeholder="درباره هدف پروژه، بودجه تقریبی یا زمان‌بندی مورد نظر بنویسید…"></textarea>
+            <p class="field__error" data-error-for="message" role="alert"></p>
+          </div>
+          <div class="order-honey" aria-hidden="true">
+            <label for="order-website">وب‌سایت</label>
+            <input id="order-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="order-form__footer">
+            <button class="order-submit" type="submit" id="order-submit">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">ارسال درخواست</span>
+            </button>
+            <p class="order-form__status" id="order-status" role="status" aria-live="polite"></p>
+            <p class="order-form__note">با ارسال این فرم، درخواست شما برای طراحی انتخاب‌شده ثبت می‌شود.</p>
+          </div>
+        </form>
+      </div>
     </div>
-  </footer>
-    <script>
-      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const videoPreference = window.matchMedia('(max-width: 760px), (hover: none)');
-      const siteConfig = window.ALIMODES_CONFIG || {};
-      const portfolioData = Array.isArray(window.ALIMODES_PORTFOLIO) ? window.ALIMODES_PORTFOLIO : [];
 
-      /* ------------------------------------------------------------------
-         Portfolio rendering — driven entirely by portfolio-data.js.
-         Add / remove / edit objects there; nothing below needs changing.
-         ------------------------------------------------------------------ */
-      function escapeHTML(value) {
-        return String(value == null ? '' : value)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function createProjectCard(project, index) {
-        const id = escapeHTML(project.id || `project-${index + 1}`);
-        const title = escapeHTML(project.title || `Project ${String(index + 1).padStart(2, '0')}`);
-        const category = project.category ? escapeHTML(project.category) : '';
-        const description = project.description ? escapeHTML(project.description) : '';
-        const year = project.year ? escapeHTML(project.year) : '';
-        const video = escapeHTML(project.video || '');
-        const poster = escapeHTML(project.poster || '');
-        const ratio = Array.isArray(project.ratio) && project.ratio.length === 2
-          ? `${Number(project.ratio[0])} / ${Number(project.ratio[1])}`
-          : '3 / 2';
-        const metaRight = [category, year ? `<span class="project__year">${year}</span>` : '']
-          .filter(Boolean).join(' ');
-
-        const article = document.createElement('article');
-        article.className = 'project';
-        article.setAttribute('aria-labelledby', `project-title-${id}`);
-        article.dataset.reveal = '';
-        article.innerHTML =
-          `<div class="project__media" style="--frame-ratio:${ratio}">` +
-            (poster ? `<img class="project__poster" src="${poster}" alt="Preview of ${title}" loading="lazy" decoding="async">` : '') +
-            (video ? `<video class="project__video" muted loop playsinline preload="none" aria-label="${title} project video"><source data-src="${video}" type="video/mp4"></video>` : '') +
-            `<span class="project__playback"><i aria-hidden="true"></i>Motion</span>` +
-          `</div>` +
-          `<div class="project__meta">` +
-            `<h3 class="project__title" id="project-title-${id}">${title}</h3>` +
-            (metaRight ? `<span class="project__category">${metaRight}</span>` : '') +
-          `</div>` +
-          (description ? `<p class="project__description">${description}</p>` : '');
-        return article;
-      }
-
-      function renderPortfolio() {
-        const grid = document.querySelector('.project-grid');
-        if (!grid) return;
-        const shown = portfolioData.filter((project) => project && project.featured !== false);
-        grid.innerHTML = '';
-        const fragment = document.createDocumentFragment();
-        shown.forEach((project, index) => fragment.appendChild(createProjectCard(project, index)));
-        grid.appendChild(fragment);
-
-        const count = document.querySelector('.works__count');
-        if (count) count.textContent = `${shown.length} ${shown.length === 1 ? 'project' : 'projects'} · Motion`;
-      }
-
-      renderPortfolio();
-
-      /* ------------------------------------------------------------------
-         Video playback manager (operates on the rendered cards)
-         ------------------------------------------------------------------ */
-      const videoSources = [...document.querySelectorAll('.project__video source[data-src]')];
-      const projectVideos = videoSources.map((source) => ({ source, video: source.closest('video'), frame: source.closest('.project__media'), queued: false }));
-      let activeVideo = null;
-      let lastVisibleVideo = null;
-      const fadeTimers = new WeakMap();
-      for (const project of projectVideos) {
-        project.video.addEventListener('loadstart', () => {
-          project.video.classList.add('is-revealing');
-          const poster = project.frame.querySelector('.project__poster');
-          if (poster) poster.classList.add('is-revealing');
-        });
-
-        project.video.addEventListener('playing', () => {
-          clearTimeout(fadeTimers.get(project));
-          project.frame.classList.remove('has-error');
-          project.video.classList.add('is-visible');
-          const poster = project.frame.querySelector('.project__poster');
-          if (poster) { poster.classList.remove('is-revealed'); poster.classList.add('is-poster-concealed'); }
-          const card = project.frame.closest('.project');
-          if (card) card.classList.add('is-playing');
-        });
-
-        project.video.addEventListener('pause', () => {
-          if (!project.video.error) project.video.classList.remove('is-visible');
-          const poster = project.frame.querySelector('.project__poster');
-          if (poster) poster.classList.remove('is-poster-concealed');
-          const card = project.frame.closest('.project');
-          if (card) card.classList.remove('is-playing');
-        });
-      }
-
-      function activateVideo(project) {
-        if (motionPreference.matches || videoPreference.matches || document.visibilityState !== 'visible') return;
-        if (activeVideo && activeVideo !== project) activeVideo.video.pause();
-        activeVideo = project;
-        lastVisibleVideo = project;
-        clearTimeout(fadeTimers.get(project));
-        if (!project.queued) {
-          project.source.src = project.source.dataset.src;
-          delete project.source.dataset.src;
-          project.queued = true;
-          project.video.load();
-        }
-        project.frame.classList.remove('has-error');
-        const playback = project.video.play();
-        if (playback) playback.catch(() => project.video.classList.remove('is-visible'));
-        fadeTimers.set(project, setTimeout(() => {
-          if (activeVideo === project && project.video.paused && !project.video.error) {
-            project.video.classList.remove('is-visible');
-            const poster = project.frame.querySelector('.project__poster');
-            if (poster) poster.classList.remove('is-revealed');
-            const card = project.frame.closest('.project');
-            if (card) card.classList.remove('is-playing');
-          }
-        }, 1600));
-      }
-
-      function suspendVideo(project) {
-        project.video.pause();
-        project.video.classList.remove('is-visible');
-        clearTimeout(fadeTimers.get(project));
-        fadeTimers.delete(project);
-        const poster = project.frame.querySelector('.project__poster');
-        if (poster) poster.classList.remove('is-revealed');
-        const card = project.frame.closest('.project');
-        if (card) card.classList.remove('is-playing');
-        if (activeVideo === project) activeVideo = null;
-      }
-
-      const videoObserver = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          const project = projectVideos.find((item) => item.frame === entry.target);
-          if (!project) continue;
-          project.visibility = entry.intersectionRatio;
-        }
-        const visibleProjects = projectVideos.filter((project) => project.visibility >= 0.15);
-        const nextProject = visibleProjects.reduce((best, project) => {
-          if (!best) return project;
-          const distance = Math.abs(project.frame.getBoundingClientRect().top + project.frame.offsetHeight / 2 - window.innerHeight / 2);
-          const bestDistance = Math.abs(best.frame.getBoundingClientRect().top + best.frame.offsetHeight / 2 - window.innerHeight / 2);
-          return distance < bestDistance ? project : best;
-        }, null);
-        if (nextProject && document.visibilityState === 'visible' && !videoPreference.matches && !motionPreference.matches) activateVideo(nextProject);
-        else pauseAllVideos();
-      }, { threshold: [0, 0.15, 0.35, 0.6], rootMargin: '0px' });
-
-      for (const project of projectVideos) {
-        project.video.addEventListener('error', () => {
-          clearTimeout(fadeTimers.get(project));
-          suspendVideo(project);
-          project.frame.classList.add('has-error');
-        });
-        videoObserver.observe(project.frame);
-      }
-
-      const revealItems = document.querySelectorAll('[data-reveal]');
-      if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
-        revealItems.forEach((item) => revealObserver.observe(item));
-      } else {
-        revealItems.forEach((item) => item.classList.add('is-visible'));
-      }
-
-      function pauseAllVideos() {
-        for (const project of projectVideos) suspendVideo(project);
-      }
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState !== 'visible') {
-          pauseAllVideos();
-          return;
-        }
-        if (lastVisibleVideo && lastVisibleVideo.visibility >= 0.15 && !videoPreference.matches && !motionPreference.matches) activateVideo(lastVisibleVideo);
-      });
-
-      videoPreference.addEventListener('change', () => {
-        pauseAllVideos();
-        if (!videoPreference.matches) {
-          const visibleProject = projectVideos.find((project) => project.visibility >= 0.15);
-          if (visibleProject) activateVideo(visibleProject);
-        }
-      });
-
-      motionPreference.addEventListener('change', () => {
-        pauseAllVideos();
-        if (!motionPreference.matches && !videoPreference.matches) {
-          const visibleProject = projectVideos.find((project) => project.visibility >= 0.15);
-          if (visibleProject) activateVideo(visibleProject);
-        }
-      });
-      /* ------------------------------------------------------------------
-         Contact CTA + footer — driven by siteConfig (portfolio-data.js)
-         ------------------------------------------------------------------ */
-      (function wireContactAndFooter() {
-        const email = (siteConfig.email || '').trim();
-        const hasEmail = /.+@.+\..+/.test(email);
-        const subject = siteConfig.emailSubject || 'Website Inquiry — ALIMODES';
-        const body = siteConfig.emailBody || '';
-        const mailto = hasEmail
-          ? `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-          : '';
-
-        document.querySelectorAll('[data-email-link]').forEach((link) => {
-          if (hasEmail) {
-            link.setAttribute('href', mailto);
-            if (link.dataset.emailText === 'true') link.textContent = email;
-          } else {
-            link.setAttribute('role', 'button');
-            link.setAttribute('tabindex', '0');
-          }
-        });
-
-        const year = new Date().getFullYear();
-        document.querySelectorAll('[data-current-year], [data-copyright]').forEach((el) => {
-          el.textContent = el.hasAttribute('data-copyright')
-            ? `© ${year} ALIMODES. All rights reserved.`
-            : String(year);
-        });
-
-        const socialsWrap = document.querySelector('[data-socials]');
-        if (socialsWrap) {
-          const socials = Array.isArray(siteConfig.socials) ? siteConfig.socials : [];
-          socialsWrap.innerHTML = '';
-          for (const social of socials) {
-            if (!social || !social.url) continue;
-            const a = document.createElement('a');
-            a.className = 'site-footer__link';
-            a.href = social.url;
-            a.textContent = social.label || social.url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            socialsWrap.appendChild(a);
-          }
-        }
-      })();
-
-
-
-      const hero = document.querySelector('.hero');
-      const heroPortraitFrame = document.querySelector('.hero__portrait-frame');
-      const heroPortrait = document.querySelector('.hero__portrait');
-      let heroAnimationFrame = 0;
-
-      function trackHeroScroll() {
-        heroAnimationFrame = 0;
-        if (motionPreference.matches) return;
-        const height = hero.offsetHeight;
-        const progress = Math.min(Math.max(window.scrollY / Math.max(height, 1), 0), 1);
-        if (progress <= 0) {
-          hero.classList.remove('hero--exiting');
-          hero.style.removeProperty('--hero-copy-opacity');
-          hero.style.removeProperty('--hero-copy-shift');
-          heroPortraitFrame.style.removeProperty('--curtain-top');
-          heroPortraitFrame.style.removeProperty('--curtain-bottom');
-          heroPortrait.style.removeProperty('--hero-scale');
-          return;
-        }
-        const fade = Math.min(progress / .18, 1);
-        const linear = Math.max(0, Math.min(progress / .68, 1));
-        const eased = linear * linear * (3 - 2 * linear);
-        hero.classList.add('hero--exiting');
-        hero.style.setProperty('--hero-copy-opacity', String(1 - fade));
-        hero.style.setProperty('--hero-copy-shift', `${Math.round(-18 * fade)}px`);
-        heroPortraitFrame.style.setProperty('--curtain-top', `${(eased * 50).toFixed(2)}%`);
-        heroPortraitFrame.style.setProperty('--curtain-bottom', `${(eased * 50).toFixed(2)}%`);
-        heroPortrait.style.setProperty('--hero-scale', (1.04 + .045 * eased).toFixed(4));
-      }
-
-      window.addEventListener('scroll', () => {
-        if (!heroAnimationFrame) heroAnimationFrame = requestAnimationFrame(trackHeroScroll);
-      }, { passive: true });
-
-      window.addEventListener('resize', () => {
-        if (!heroAnimationFrame) heroAnimationFrame = requestAnimationFrame(trackHeroScroll);
-      }, { passive: true });
-
-      document.documentElement.classList.add('js-ready');
-
-      motionPreference.addEventListener('change', () => {
-        if (motionPreference.matches) {
-          heroPortraitFrame.style.removeProperty('--curtain-top');
-          heroPortraitFrame.style.removeProperty('--curtain-bottom');
-          heroPortrait.style.removeProperty('--hero-scale');
-          hero.style.removeProperty('--hero-copy-opacity');
-          hero.style.removeProperty('--hero-copy-shift');
-          hero.classList.remove('hero--exiting');
-          cancelAnimationFrame(heroAnimationFrame);
-          heroAnimationFrame = 0;
-        } else {
-          trackHeroScroll();
-        }
-      });
-    </script>
+    <script src="main.js"></script>
   </body>
 </html>

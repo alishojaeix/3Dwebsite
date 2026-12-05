@@ -1,11 +1,24 @@
 {
   "name": "my-port-2027",
-  "version": "1.0.0",
-  "description": "",
-  "main": "portfolio-data.js",
+  "version": "1.1.0",
+  "description": "ALIMODES — Persian RTL cinematic portfolio with live project previews and email order system.",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node _test-server.js",
+    "build": "node scripts/build.js",
+    "lint": "node scripts/validate.js",
+    "test": "node scripts/validate.js && node _api-test.js",
+    "test:e2e": "node _e2e.js",
+    "test:api": "node _api-test.js",
+    "test:previews": "node _previews.js",
+    "test:videos": "node _loop-test.js"
   },
-  "keywords": [],
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  },
+  "keywords": ["portfolio", "rtl", "persian", "vazirmatn", "three"],
   "type": "commonjs"
 }
